@@ -674,6 +674,67 @@ print("Tahmin:", "ŞÜPHELİ GİRİŞ!" if tahmin == 1 else "Normal")`,
     "yeni_olay değerini [1, 0] ve [7, 0] olarak değiştirip modelin kararını Colab'da gözlemle.",
     "Scikit-learn'ün fit() (öğren) ve predict() (tahmin et) kalıbını en yalın haliyle tanıtın.",
   ),
+  table(
+    "Bilgi Güvenliğinde 3 Temel Kütüphane: hashlib vs cryptography vs scapy",
+    ["Kütüphane", "Kurulum", "Temel Görev", "Yön / Katman"],
+    [
+      ["hashlib", "Hazır (Standart)", "Dosya bütünlüğü (SHA-256) ve parola özeti (PBKDF2)", "Tek yönlü (özetten metne dönülmez)"],
+      ["cryptography", "pip install cryptography", "Veriyi anahtarla şifreleme (Fernet/AES) ve geri açma", "Çift yönlü (anahtarla açılır)"],
+      ["scapy", "pip install scapy", "IP, TCP, UDP, ICMP, DNS ağ paketleri oluşturma ve inceleme", "Ağ katmanı (Wireshark benzeri)"],
+    ],
+    "Derste şu soruyu yanıtla: Şifrelediğimiz bir dosyayı geri açmak istiyorsak hashlib mi cryptography mi seçeriz?",
+    "Öğrencilerin en sık karıştırdığı 'hash vs şifreleme' farkını bu tabloyla netleştirin.",
+  ),
+  code(
+    "scapy ile Ağ Paketleri Oluşturma ve İnceleme (Colab / Yerel)",
+    "Python",
+    String.raw`# Kurulum: pip install scapy  (Colab'da: !pip install -q scapy)
+from scapy.all import IP, TCP, ICMP, DNS, DNSQR
+
+# 1) '/' operatörü ile katmanlı paket oluşturma (IP + TCP)
+paket = IP(dst="192.168.1.1") / TCP(dport=443, flags="S")
+print("Özet:", paket.summary())
+paket.show()
+
+# 2) Basit bir ICMP (Ping) paketi modeli
+ping = IP(dst="8.8.8.8") / ICMP()
+print("Hedef IP:", ping[IP].dst, "| ICMP Tip:", ping[ICMP].type)
+
+# 3) Örnek trafik listesini inceleme (canlı ağ dinleme yalnızca izinli labda yapılır!)
+ornek_trafik = [
+    IP(src="10.0.0.5", dst="10.0.0.1") / TCP(dport=22),
+    IP(src="10.0.0.8", dst="8.8.8.8") / DNS(rd=1, qd=DNSQR(qname="ornek.edu.tr")),
+]
+for p in ornek_trafik:
+    print("Trafik:", p.summary())`,
+    "Colab'da '!pip install -q scapy' çalıştırdıktan sonra paket.show() çıktısındaki TCP bayraklarını (flags) incele.",
+    "Etik uyarı: scapy ile canlı ağ dinleme (sniff) veya paket gönderme yalnızca kendi test ağınızda/izinli laboratuvarda yapılır.",
+  ),
+  code(
+    "scapy Uygulaması: Kendi Modemime Hangi Cihazlar Bağlı? (ARP Tarama)",
+    "Python",
+    String.raw`# Kendi yerel ağınızdaki (modeminizdeki) cihazları IP + MAC olarak listeler.
+# Kurulum: pip install scapy  (Windows'ta Npcap + Yönetici terminali gerekir;
+# Colab bulut sunucusunda olduğu için ev modemini değil kendi bulut ağını görür.)
+from scapy.all import ARP, Ether, srp
+
+def modem_cihazlarini_tara(ag_araligi="192.168.1.0/24"):
+    # 1) Tüm ağa yayın (broadcast ff:ff:ff:ff:ff:ff) yapan ARP isteği hazırla
+    istek = Ether(dst="ff:ff:ff:ff:ff:ff") / ARP(pdst=ag_araligi)
+
+    # 2) Paketleri gönder ve 2 saniye içinde yanıt veren cihazları topla
+    yanitlar, _ = srp(istek, timeout=2, verbose=False)
+
+    print(f"{'IP Adresi':<16} {'MAC Adresi'}")
+    print("-" * 36)
+    for _, gelen in yanitlar:
+        print(f"{gelen.psrc:<16} {gelen.hwsrc}")
+
+# Kullanım (yalnızca kendi ev/laboratuvar modeminizde!):
+# modem_cihazlarini_tara("192.168.1.0/24")`,
+    "Kendi modeminin IP aralığına göre (192.168.1.0/24 veya 192.168.0.0/24) yerel bilgisayarında çalıştırıp bağlı cihaz sayısını gör.",
+    "ARP protokolünün Layer 2'de 'Bu IP kimde?' diye sorduğunu ve yalnızca yerel ağda (kendi modeminizde) çalıştığını anlatın.",
+  ),
   ai(
     "🤖 YZ ile Çalış: Güvensiz Kodu Denetle",
     "Aşağıdaki kodda 3 güvenlik hatası bırakıyorum: 1) parola == '1234', 2) random.randint ile oturum token'ı üretme, 3) API anahtarını koda yazma. Bunların her birinin neden riskli olduğunu ve hangi Python kütüphanesiyle düzeltileceğini açıkla.",
@@ -728,6 +789,33 @@ print("Tahmin:", "ŞÜPHELİ GİRİŞ!" if tahmin == 1 else "Normal")`,
       explanation: "html.escape() < ve > işaretlerini &lt; ve &gt; varlıklarına çevirerek tarayıcının script çalıştırmasını engeller.",
     },
     "html.escape sorusu.",
+  ),
+  s(
+    "Mini Quiz 4: hashlib ve cryptography Farkı",
+    "quiz",
+    {
+      question: "Bir veriyi gizleyip daha sonra aynı anahtarla tekrar orijinal haline çözmek (decrypt) istiyorsak hangi kütüphaneyi kullanmalıyız?",
+      options: [
+        "cryptography (Fernet)",
+        "hashlib (sha256)",
+        "base64",
+        "math",
+      ],
+      answer: 0,
+      explanation: "hashlib tek yönlüdür (özetten geri dönülmez). Çift yönlü şifreleme ve çözme için cryptography (Fernet) kullanılır.",
+    },
+    "Hash vs şifreleme ayrımı sorusu.",
+  ),
+  s(
+    "Mini Quiz 5: scapy ile Ağ Paketi Oluşturma",
+    "quiz",
+    {
+      question: "scapy kütüphanesinde IP katmanının üzerine TCP katmanını eklemek için hangi operatör kullanılır?",
+      options: ["/ (bölü operatörü)", "+ (artı)", "* (çarpı)", "== (eşitlik)"],
+      answer: 0,
+      explanation: "scapy'de katmanlar IP(...) / TCP(...) şeklinde '/' operatörü ile üst üste birleştirilir.",
+    },
+    "scapy sözdizimi sorusu.",
   ),
   s(
     "Hafta 12: Kazanım kontrolü",

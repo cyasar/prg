@@ -46,6 +46,14 @@ COLAB_EXTRAS = {
             "Scikit-learn ile Çok Basit Anomali (Şüpheli Giriş) Tahmini",
             "from sklearn.tree import DecisionTreeClassifier\n\n# Özellikler: [hatali_deneme_sayisi, gece_saati_mi (0/1)]\nX = [[0, 0], [1, 0], [0, 1], [5, 1], [6, 0], [8, 1]]\ny = [0, 0, 0, 1, 1, 1]  # 0 = Normal, 1 = Şüpheli\n\nmodel = DecisionTreeClassifier()\nmodel.fit(X, y)\n\nyeni_olay = [[4, 1]]\ntahmin = model.predict(yeni_olay)[0]\nprint('Tahmin:', 'ŞÜPHELİ GİRİŞ!' if tahmin == 1 else 'Normal')\n",
         ),
+        (
+            "scapy ile Ağ Paketleri Oluşturma ve İnceleme",
+            "# Colab'da ilk çalıştırmada scapy'yi kurmak için alttaki satırı çalıştırın:\n!pip install -q scapy\n\nfrom scapy.all import IP, TCP, ICMP, DNS, DNSQR\n\npaket = IP(dst='192.168.1.1') / TCP(dport=443, flags='S')\nprint('Özet:', paket.summary())\npaket.show()\n\nping = IP(dst='8.8.8.8') / ICMP()\nprint('Hedef IP:', ping[IP].dst, '| ICMP Tip:', ping[ICMP].type)\n\nornek_trafik = [\n    IP(src='10.0.0.5', dst='10.0.0.1') / TCP(dport=22),\n    IP(src='10.0.0.8', dst='8.8.8.8') / DNS(rd=1, qd=DNSQR(qname='ornek.edu.tr')),\n]\nfor p in ornek_trafik:\n    print('Trafik:', p.summary())\n",
+        ),
+        (
+            "scapy Uygulaması: Modemime Hangi Cihazlar Bağlı? (ARP Tarama)",
+            "# Not: Bu kod kendi ev/lab modeminizdeki cihazları görmek için YEREL bilgisayarda\n# çalıştırılır (Colab bulut ağında olduğu için kendi ev modeminize erişemez).\nfrom scapy.all import ARP, Ether, srp\n\ndef modem_cihazlarini_tara(ag_araligi='192.168.1.0/24'):\n    istek = Ether(dst='ff:ff:ff:ff:ff:ff') / ARP(pdst=ag_araligi)\n    yanitlar, _ = srp(istek, timeout=2, verbose=False)\n    print(f\"{'IP Adresi':<16} {'MAC Adresi'}\")\n    print('-' * 36)\n    for _, gelen in yanitlar:\n        print(f'{gelen.psrc:<16} {gelen.hwsrc}')\n\n# Yalnızca kendi ağınızda çalıştırmak için yorumu kaldırın:\n# modem_cihazlarini_tara('192.168.1.0/24')\nprint('ARP modem tarama fonksiyonu tanımlandı.')\n",
+        ),
     ],
 }
 
