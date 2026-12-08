@@ -513,6 +513,99 @@ files.download(str(dosya))`,
     "# Bu kodu bilgisayarına indirip 'py' ile çalıştırdığında gerçek klasörün oluştuğunu gör.",
     "Aynı kodun tarayıcıda sanal belleğe, yerelde ise gerçek diske yazdığını karşılaştırın.",
   ),
+  table(
+    "Python ile Bilgisayara Bağlı Cihaz ve Donanımlara Erişim",
+    ["Cihaz / Donanım", "Kütüphane", "Kurulum", "Nerede Çalışır?"],
+    [
+      ["Web Kamerası (Webcam)", "opencv-python (cv2)", "pip install opencv-python", "Yerel PC (Colab'da JS köprüsü gerekir)"],
+      ["ESP32 / Arduino / USB Seri Port", "pyserial", "pip install pyserial", "Yerel PC (COM / ttyUSB portu)"],
+      ["Bluetooth / BLE Sensör & Saat", "bleak", "pip install bleak", "Yerel PC (Bluetooth adaptörü olan)"],
+      ["Takılı USB Cihazları (VID/PID)", "pyserial (list_ports)", "pip install pyserial", "Yerel PC (BadUSB / envanter denetimi)"],
+    ],
+    "Donanım kütüphaneleri fiziksel bağlantı gerektirdiği için kendi bilgisayarınızda (VS Code / terminal) çalıştırılır.",
+    "Colab'ın bulutta çalıştığını, bu yüzden fiziksel USB/Bluetooth cihazlarına doğrudan erişmek için yerel Python kullanıldığını netleştirin.",
+  ),
+  code(
+    "Donanım 1: Yerel Bilgisayarda Kamerayı Açma (OpenCV / cv2)",
+    "Python",
+    String.raw`# Kurulum: pip install opencv-python  (Yerel bilgisayarda çalıştırılır)
+import cv2
+
+kamera = cv2.VideoCapture(0)         # 0 = varsayılan dahili web kamerası
+if not kamera.isOpened():
+    print("Kamera açılamadı!")
+else:
+    print("Kamera açıldı. Çıkmak için pencere üzerinde 'q' tuşuna basın.")
+    while True:
+        basarili, kare = kamera.read()
+        if not basarili:
+            break
+        cv2.imshow("BGT Kamera Onizleme", kare)
+        if cv2.waitKey(1) & 0xFF == ord("q"):
+            break
+    kamera.release()
+    cv2.destroyAllWindows()`,
+    "Yerel bilgisayarında 'pip install opencv-python' sonrası çalıştırıp kamera görüntüsünü 'q' ile kapat.",
+    "kamera.release() ve cv2.destroyAllWindows() çağrılarının kamera kilidini serbest bıraktığını vurgulayın.",
+  ),
+  code(
+    "Donanım 2: USB / Seri Port ile ESP32 ve Sensörlere Bağlanma (pyserial)",
+    "Python",
+    String.raw`# Kurulum: pip install pyserial  (Yerel bilgisayarda çalıştırılır)
+import serial
+import serial.tools.list_ports
+
+# 1) Bilgisayara USB ile bağlı tüm seri portları (ESP32, Arduino vb.) listele
+print("Bağlı USB / Seri Portlar:")
+for port in serial.tools.list_ports.comports():
+    print(f"  {port.device} -> {port.description} (HWID: {port.hwid})")
+
+# 2) ESP32'ye bağlan, veri oku ve komut gönder
+# Windows'ta örn. "COM3", Linux/macOS'ta "/dev/ttyUSB0" kullanılır.
+PORT_ADI = "COM3"
+BAUD = 115200                        # ESP32 için standart hız
+
+# with serial.Serial(PORT_ADI, BAUD, timeout=2) as esp:
+#     esp.write(b"DURUM\n")          # ESP32'ye komut gönder
+#     satir = esp.readline().decode("utf-8", errors="ignore").strip()
+#     print("ESP32 yanıtı:", satir)`,
+    "Bilgisayarına bir ESP32, Arduino veya USB cihazı takıp önce list_ports döngüsünü çalıştırarak COM numarasını ve HWID kimliğini gör.",
+    "ESP32 ile haberleşmede hem PC tarafındaki Python kodunda hem ESP32 kodunda baud hızının (115200) aynı olması gerektiğini belirtin.",
+  ),
+  code(
+    "Donanım 3: Yakındaki Bluetooth (BLE) Cihazlarını Tarama (bleak)",
+    "Python",
+    String.raw`# Kurulum: pip install bleak  (Bluetooth Low Energy cihazları için)
+import asyncio
+from bleak import BleakScanner
+
+async def bluetooth_tara():
+    print("Yakındaki Bluetooth (BLE) cihazları taranıyor (5 sn)...")
+    cihazlar = await BleakScanner.discover(timeout=5.0)
+    for cihaz in cihazlar:
+        ad = cihaz.name or "İsimsiz Cihaz"
+        print(f"  {ad:<25} | Adres: {cihaz.address}")
+
+# Yerel bilgisayarda çalıştırmak için:
+# asyncio.run(bluetooth_tara())`,
+    "Bluetooth'u açık bir telefon veya BLE sensör yanındayken yerel bilgisayarda çalıştırıp cihaz adını ve adresini gözlemle.",
+    "Modern işletim sistemlerinde gizlilik nedeniyle telefonların Bluetooth MAC adresini rastgeleleştirebildiğini (MAC randomization) anlatın.",
+  ),
+  exercise(
+    "Soru & Çözüm 1: Yetkisiz USB Cihazı (BadUSB) Denetimi",
+    "Soru: Bilgi güvenliğinde bilgisayara takılan bilinmeyen bir USB cihazı (BadUSB) tehlike oluşturabilir. pyserial kullanarak bilgisayara bağlı USB/COM cihazlarını tarayan ve 'VID:PID' kimliği izinli listede yoksa '[UYARI] Yetkisiz USB!' yazan bir Python kodu yazınız.",
+    String.raw`import serial.tools.list_ports
+
+IZINLI_HWID = ["VID:PID=10C4:EA60", "VID:PID=1A86:7523"]  # Örn. onaylı ESP32 çipleri
+
+for port in serial.tools.list_ports.comports():
+    onayli = any(kimlik in port.hwid for kimlik in IZINLI_HWID)
+    if onayli:
+        print(f"[ONAYLI] {port.device} -> {port.description}")
+    else:
+        print(f"[UYARI] Yetkisiz USB cihazı! {port.device} -> {port.hwid}")`,
+    "USB cihazlarının üretici (VID) ve ürün (PID) kimlikleriyle nasıl beyaz listeye (allowlist) alındığını gösterin.",
+  ),
   s(
     "Google Colab ile Çalış: Hafta 10 Defteri",
     "links",
@@ -571,6 +664,17 @@ files.download(str(dosya))`,
       explanation: "Kullanıcının gizliliğini korumak için tarayıcı, getUserMedia çağrısında mutlaka açık izin ister.",
     },
     "Tarayıcı güvenliği sorusu.",
+  ),
+  s(
+    "Mini Quiz 4: ESP32 ve USB Seri Port Bağlantısı",
+    "quiz",
+    {
+      question: "Python ile USB'ye bağlı bir ESP32 veya Arduino cihazına seri porttan bağlanmak için hangi kütüphane kullanılır?",
+      options: ["pyserial (serial)", "matplotlib", "hashlib", "random"],
+      answer: 0,
+      explanation: "pyserial kütüphanesi COM / ttyUSB seri portlarını listelemeyi, veri okumayı ve yazmayı sağlar.",
+    },
+    "Donanım kütüphanesi sorusu.",
   ),
   s(
     "Hafta 10: Kazanım kontrolü",

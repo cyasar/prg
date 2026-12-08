@@ -38,6 +38,10 @@ COLAB_EXTRAS = {
             "Google Colab'dan Google Drive'a Klasör Açıp Dosya Yazma + İndirme",
             "from pathlib import Path\n\n# Google Colab'da çalıştırırken aşağıdaki satırların yorumunu açın:\n# from google.colab import drive, files\n# drive.mount('/content/drive')\n# klasor = Path('/content/drive/MyDrive/BGT_Ders_Klasorum')\n# klasor.mkdir(parents=True, exist_ok=True)\n# dosya = klasor / 'colab_rapor.txt'\n# dosya.write_text('Colab üzerinden Drive klasörüne yazıldı.\\n', encoding='utf-8')\n# files.download(str(dosya))\nprint('Colab Drive ve İndirme şablonu hazır.')\n",
         ),
+        (
+            "Yerel Bilgisayarda Donanım Erişimi: Kamera (cv2), ESP32/USB (pyserial) ve Bluetooth (bleak)",
+            "# NOT: Fiziksel USB, ESP32, Bluetooth ve yerel webcam erişimi kendi bilgisayarınızda\n# (VS Code / terminal) çalıştırılır. Colab bulutta olduğu için fiziksel USB portunuzu görmez.\n\n# 1) USB / ESP32 Port Tarama (pip install pyserial):\n# import serial.tools.list_ports\n# for p in serial.tools.list_ports.comports():\n#     print(p.device, p.description, p.hwid)\n\n# 2) Bluetooth BLE Tarama (pip install bleak):\n# import asyncio; from bleak import BleakScanner\n# cihazlar = asyncio.run(BleakScanner.discover(timeout=5.0))\n\n# 3) Yerel Webcam (pip install opencv-python):\n# import cv2; cap = cv2.VideoCapture(0)\nprint('Yerel donanım erişim şablonları (pyserial, bleak, cv2) hazır.')\n",
+        ),
     ],
     11: [
         (
