@@ -1,4 +1,4 @@
-# Hafta 6: Fonksiyonlarla problem parçalama
+# Hafta 6: Fonksiyonlarla problem parçalama ve sınıflara giriş
 
 Python 3 dışında paket gerekmez. Önce kodu oku ve çıktıyı tahmin et.
 

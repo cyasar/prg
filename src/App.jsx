@@ -105,7 +105,7 @@ function Sidebar({ route, mobile, close }) {
         </nav>
         <div className="sidebar-divider" />
         <div className="sidebar-label">
-          HAFTALIK SUNUMLAR <span>03 / 14</span>
+          HAFTALIK SUNUMLAR <span>13 / 14</span>
         </div>
         <div className="week-nav">
           {weeks.slice(0, 3).map((w) => (
@@ -330,8 +330,8 @@ function Plan() {
         description="Her hafta bir problem, çalışan bir çözüm ve öğrenmeni gösteren bir ürün."
       />
       <p className="inline-note">
-        1–5. haftaların etkileşimli ders sunumları ve ders notları hazır. 6–14.
-        haftalar kazanımları ve uygulamaları belirlenmiş ders planıdır.
+        1–13. haftaların etkileşimli ders sunumları, Python örnekleri ve Google
+        Colab defterleri hazır. 14. hafta final mini projesi planıdır.
       </p>
       <div className="plan-layout">
         <div className="timeline" aria-label="Hafta seçimi">

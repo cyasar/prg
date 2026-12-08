@@ -1,0 +1,873 @@
+import { curriculum as weeks } from "./curriculum.js";
+import { pythonExamples as py } from "./examples.js";
+
+const s = (title, type, content, notes) => ({ title, type, ...content, notes });
+const cards = (title, items, lead, notes) => s(title, "cards", { items, lead }, notes);
+const code = (title, language, source, prompt, notes) => s(title, "code", { language, code: source, prompt }, notes);
+const run = (title, key, lead, prompt, notes) => s(title, "python", { example: py[key], lead, prompt }, notes);
+const think = (title, question, solution, notes) => s(title, "think", { question, solution }, notes);
+const ai = (title, prompt, task, notes) => s(title, "ai", { aiPrompt: prompt, task }, notes);
+const table = (title, headers, rows, prompt, notes) => s(title, "table", { headers, rows, prompt }, notes);
+
+const COLAB = "https://colab.research.google.com/github/cyasar/prg/blob/main/";
+
+const makeOutcomes = (id, title, lead) =>
+  s(
+    title,
+    "outcomes",
+    { lead, items: weeks[id - 1].outcomes },
+    "Bu haftanın kazanımlarını birlikte okuyun ve her kazanım için uygulama kanıtı isteyin.",
+  );
+
+export const week09Deck = [
+  makeOutcomes(
+    9,
+    "Modüler Programlama, Python Kütüphaneleri ve GitHub",
+    "Kodumuzu modüllere nasıl böleriz, Python'un en güçlü kütüphanelerini (NumPy, Pandas, Matplotlib) nasıl kullanırız ve değişiklikleri GitHub'da nasıl yönetiriz?",
+  ),
+  cards(
+    "Modül ve Paket (Package) Kavramı",
+    [
+      [
+        "Modül (.py dosyası)",
+        "İçinde fonksiyonlar, sınıflar ve değişkenler barındıran tek bir Python dosyasıdır. Başka bir dosyadan import ile çağrılır.",
+      ],
+      [
+        "Paket (Package / Klasör)",
+        "Birden fazla modülü bir arada tutan klasör yapısıdır. pip install paket_adi ile kurulur.",
+      ],
+      [
+        "Standart Kütüphane",
+        "Python ile hazır gelir (math, pathlib, csv, json, hashlib, secrets). Ek kurulum gerektirmez.",
+      ],
+      [
+        "if __name__ == '__main__':",
+        "Dosya doğrudan çalıştırılırsa test kodunu çalıştırır; başka yerden import edilirse sessiz kalır.",
+      ],
+    ],
+    "Büyük projeleri düzenli parçalara ayırmanın yolu.",
+    "Modül ile paket farkını tek dosya vs. klasör benzetmesiyle anlatın.",
+  ),
+  run(
+    "Uygulama 1: Standart Kütüphaneler ve Modüler Fonksiyonlar",
+    "module_basics",
+    "math ve statistics modülleriyle gecikme analizi demosu.",
+    "# olcumler listesine yeni yüksek bir değer ekleyerek risk etiketini test et.",
+    "Modüllerin kod tekrarını nasıl önlediğini gösterin.",
+  ),
+  table(
+    "Python'un En Önemli ve En Çok Kullanılan Kütüphaneleri",
+    ["Kategori", "Kütüphane", "Ne İşe Yarar?", "Nerede Hazır?"],
+    [
+      ["Veri & Matematik", "numpy", "Hızlı sayısal diziler (array), matris ve istatistik işlemleri", "Google Colab (hazır) / pip"],
+      ["Veri Tablosu", "pandas", "Excel/CSV tablolarını DataFrame olarak okuma, filtreleme", "Google Colab (hazır) / pip"],
+      ["Grafik & Çizim", "matplotlib", "Çizgi, sütun, pasta ve dağılım grafikleri çizme", "Google Colab (hazır) / pip"],
+      ["Yapay Zeka / ML", "scikit-learn", "Sınıflandırma, kümeleme ve anomali tespiti modelleri", "Google Colab (hazır) / pip"],
+      ["Web & API", "requests", "Web sitelerine HTTP GET/POST isteği gönderme", "Google Colab (hazır) / pip"],
+      ["Siber Güvenlik", "hashlib / secrets", "SHA-256 özetleme, güvenli token/parola üretimi", "Python Standart Kütüphane"],
+      ["Kriptografi", "cryptography", "Fernet / AES simetrik ve asimetrik şifreleme", "Google Colab (hazır) / pip"],
+      ["Düzenli İfade & JSON", "re / json / pathlib", "Metin deseni arama, JSON raporlama, taşınabilir dosya yolu", "Python Standart Kütüphane"],
+    ],
+    "Bu listeden bu dönem en az 5 kütüphaneyi doğrudan kodlayarak kullanacağız.",
+    "Öğrencilere her kütüphane için pip install gerekip gerekmediğini ve Colab'da hangilerinin hazır geldiğini belirtin.",
+  ),
+  run(
+    "Uygulama 2: En Çok Kullanılan Standart Kütüphaneler Bir Arada",
+    "popular_libraries_demo",
+    "re (Regex), collections.Counter, datetime ve json modülleriyle mini log analiz aracı.",
+    "# ham_olaylar listesine yeni bir FAIL satırı ekleyip JSON özetini incele.",
+    "Tek bir küçük betikte 4 standart kütüphanenin birlikte nasıl çalıştığını gösterin.",
+  ),
+  code(
+    "NumPy'a İlk Adım: En Basit Dizi ve İstatistik",
+    "Python",
+    String.raw`# Google Colab'da doğrudan çalışır (NumPy hazır kuruludur)
+import numpy as np
+
+# Normal Python listesinden NumPy dizisi (array) oluşturma
+paketler = np.array([120, 450, 300, 130, 800])
+
+print("Dizi      :", paketler)
+print("Toplam    :", np.sum(paketler))
+print("Ortalama  :", np.mean(paketler))
+print("En büyük  :", np.max(paketler))
+print("2 katı    :", paketler * 2)          # Döngü yazmadan tüm elemanları 2 ile çarpar!`,
+    "Colab defterinde bu hücreyi çalıştır ve paketler * 2 çıktısını normal Python listesiyle karşılaştır.",
+    "NumPy'ın vektörleştirilmiş (döngüsüz) işlem hızını ve basitliğini vurgulayın.",
+  ),
+  code(
+    "Matplotlib 1: En Basit Çizgi Grafik (3 Satırda Grafik!)",
+    "Python",
+    String.raw`# En basit grafik: x ve y listelerini ver, plt.plot() ile çiz!
+import matplotlib.pyplot as plt
+
+saatler = [1, 2, 3, 4, 5]
+uyarilar = [3, 7, 4, 12, 6]
+
+plt.plot(saatler, uyarilar, marker="o")
+plt.title("Saatlik Güvenlik Uyarıları")
+plt.xlabel("Saat")
+plt.ylabel("Uyarı Sayısı")
+plt.grid(True)
+plt.show()`,
+    "uyarilar listesindeki sayıları değiştirerek grafiğin nasıl güncellendiğini Colab'da gör.",
+    "Öğrencilerin grafik çizmekten çekinmemesi için mümkün olan en sade 5 satırlık örnekle başlayın.",
+  ),
+  code(
+    "Matplotlib 2: En Basit Sütun (Bar) ve Pasta (Pie) Grafiği",
+    "Python",
+    String.raw`import matplotlib.pyplot as plt
+
+gunler = ["Pzt", "Sal", "Çar", "Per", "Cum"]
+saldirilar = [12, 19, 7, 25, 14]
+
+# 1) Sütun grafiği
+plt.figure(figsize=(6, 3))
+plt.bar(gunler, saldirilar, color="steelblue")
+plt.title("Günlere Göre Engellenen İstekler")
+plt.ylabel("Adet")
+plt.show()
+
+# 2) Pasta grafiği (Olay türleri)
+turler = ["SSH", "HTTP", "DNS"]
+oranlar = [50, 35, 15]
+plt.figure(figsize=(4, 4))
+plt.pie(oranlar, labels=turler, autopct="%1.0f%%")
+plt.title("Saldırı Türü Dağılımı")
+plt.show()`,
+    "Pasta grafiğine 'FTP' kategorisini (%10) ekleyip oranları 100'e tamamlayarak Colab'da dene.",
+    "Farklı veri tipleri için doğru grafik seçimi: zaman serisi -> çizgi, kategori karşılaştırma -> sütun, pay dağılımı -> pasta.",
+  ),
+  run(
+    "Uygulama 3: Terminalde Basit Sütun Grafiği (Saf Python)",
+    "ascii_chart_stats",
+    "Grafik kütüphanesi olmayan ortamlarda bile '#' karakteriyle görselleştirme.",
+    "# gunluk_uyarilar değerlerini değiştirip terminal grafiğinin nasıl uzadığını gör.",
+    "Görselleştirme mantığının kütüphaneden bağımsız olduğunu gösterin.",
+  ),
+  code(
+    "Pandas'a İlk Adım: Tablo (DataFrame) Okuma ve Filtreleme",
+    "Python",
+    String.raw`# Pandas ile Excel/CSV benzeri tablo işlemleri (Google Colab'da hazır)
+import pandas as pd
+
+veri = {
+    "kullanici": ["ayse", "mehmet", "mehmet", "zeynep"],
+    "durum": ["OK", "FAIL", "FAIL", "OK"],
+    "boyut_kb": [12, 4, 4, 850],
+}
+tablo = pd.DataFrame(veri)
+
+print(tablo)
+print("\nYalnızca FAIL satırları:")
+print(tablo[tablo["durum"] == "FAIL"])
+print("\nOrtalama boyut (KB):", tablo["boyut_kb"].mean())`,
+    "tablo[tablo['boyut_kb'] > 100] filtresini ekleyerek büyük dosya yüklemelerini Colab'da süz.",
+    "Pandas DataFrame'in sözlük + liste + CSV okuma konularının birleşimi olduğunu hatırlatın.",
+  ),
+  cards(
+    "Git ve GitHub Temel İş Akışı",
+    [
+      [
+        "git status & git add",
+        "Hangi dosyaların değiştiğini görür (status) ve bir sonraki kayda hazırlar (add).",
+      ],
+      [
+        "git commit -m 'mesaj'",
+        "Anlamlı bir açıklama ile projenin anlık görüntüsünü (snapshot) kaydeder.",
+      ],
+      [
+        "git branch & git checkout -b",
+        "Ana kodu (main) bozmadan yeni özellik geliştirmek için ayrı dal (branch) açar.",
+      ],
+      [
+        "git push origin main",
+        "Yerel commit'leri GitHub üzerindeki uzak depoya gönderir.",
+      ],
+    ],
+    "Yazılım geliştirmede sürüm kontrolü.",
+    "Anlamlı commit mesajı yazmanın ekip çalışmasındaki önemini vurgulayın.",
+  ),
+  s(
+    "Google Colab ile Çalış: Hafta 9 Defteri",
+    "links",
+    {
+      lead: "NumPy, Pandas ve Matplotlib örneklerini kurulumsuz çalıştırmak için Colab defterini aç.",
+      items: [
+        ["▶ Google Colab'da Aç: Hafta 9 (Modüller, NumPy, Pandas, Matplotlib)", `${COLAB}notebooks/week09/hafta09_moduler_kutuphaneler_grafikler.ipynb`],
+      ],
+    },
+    "Öğrenciler Colab'da 'Çalışma Zamanı -> Tümünü Çalıştır' ile tüm grafikleri tek seferde görebilir.",
+  ),
+  s(
+    "Mini Quiz 1: Python'da Paket Kurulumu",
+    "quiz",
+    {
+      question: "Standart kütüphanede olmayan harici bir paketi (ör. matplotlib) yerel bilgisayara kurmak için hangi araç kullanılır?",
+      options: ["pip", "dir", "cd", "git init"],
+      answer: 0,
+      explanation: "pip (Package Installer for Python) Python paketlerini PyPI üzerinden indirip kurar.",
+    },
+    "Paket yönetimi sorusu.",
+  ),
+  s(
+    "Mini Quiz 2: Matplotlib Grafik Türleri",
+    "quiz",
+    {
+      question: "Matplotlib ile en basit sütun grafiğini çizmek için hangi fonksiyon kullanılır?",
+      options: ["plt.bar()", "plt.table()", "plt.list()", "plt.print()"],
+      answer: 0,
+      explanation: "plt.plot() çizgi grafik, plt.bar() sütun grafik, plt.pie() ise pasta grafik çizer.",
+    },
+    "Matplotlib temel fonksiyon sorusu.",
+  ),
+  s(
+    "Mini Quiz 3: Pandas DataFrame Filtreleme",
+    "quiz",
+    {
+      question: "Pandas'ta 'tablo' adlı DataFrame içinden yalnızca 'durum' sütunu 'FAIL' olan satırları seçmek için hangisi kullanılır?",
+      options: [
+        "tablo[tablo['durum'] == 'FAIL']",
+        "tablo.remove('FAIL')",
+        "tablo.split('FAIL')",
+        "tablo['durum' + 'FAIL']",
+      ],
+      answer: 0,
+      explanation: "Pandas'ta koşullu filtreleme köşeli parantez içinde boolean koşulu yazılarak yapılır.",
+    },
+    "Pandas filtreleme sorusu.",
+  ),
+  s(
+    "Mini Quiz 4: Git Dal (Branch) Mantığı",
+    "quiz",
+    {
+      question: "Ana (main) daldaki çalışan kodu bozmadan yeni bir özellik denemek için Git'te ne yapılır?",
+      options: [
+        "Yeni bir dal (branch) oluşturulur",
+        "Tüm dosyalar silinir",
+        ".gitignore dosyası kaldırılır",
+        "Kod PDF olarak kaydedilir",
+      ],
+      answer: 0,
+      explanation: "Branch (dal) yapısı ana kodu koruyarak paralel geliştirme yapmayı sağlar.",
+    },
+    "GitHub iş akışı sorusu.",
+  ),
+  s(
+    "Hafta 9: Kazanım kontrolü",
+    "outcomes",
+    {
+      lead: "Modüler programlama, kütüphaneler ve GitHub konusunun ardından şu kanıtları göster:",
+      items: weeks[8].outcomes,
+    },
+    "Öğrencilerin grafik çizimlerini ve GitHub commit geçmişlerini kontrol edin.",
+  ),
+];
+
+export const week10Deck = [
+  makeOutcomes(
+    10,
+    "Web Programlamaya Giriş ve Google Colab Erişim Köprüsü",
+    "Web sayfaları (HTML/CSS/JS) nasıl çalışır, tarayıcı ile Python çalışma ortamı nasıl ayrılır ve Google Colab üzerinden kamera / bilgisayar dosya erişimi nasıl yönetilir?",
+  ),
+  cards(
+    "Web'in 3 Yapı Taşı",
+    [
+      [
+        "HTML (İskelet)",
+        "Başlık, paragraf, form ve düğmeleri tanımlar (<form>, <input>, <button>).",
+      ],
+      [
+        "CSS (Görünüm)",
+        "Renk, boşluk, yazı tipi ve duyarlı (responsive) yerleşimi düzenler.",
+      ],
+      [
+        "JavaScript (Davranış & DOM)",
+        "Düğmeye tıklama (event) ve form gönderimi gibi olayları yakalayıp sayfayı günceller.",
+      ],
+      [
+        "İstemci vs Sunucu",
+        "Tarayıcıdaki JavaScript kullanıcının makinesinde çalışır; Python kodu ise sunucuda (veya Colab konteynerinde) çalışır.",
+      ],
+    ],
+    "Frontend temelleri ve çalışma ortamı farkı.",
+    "Öğrencilerin Hafta 1-2 web örneklerini hatırlatarak konuyu form doğrulamasına bağlayın.",
+  ),
+  code(
+    "Erişilebilir HTML Formu + JavaScript Olayı",
+    "HTML",
+    String.raw`<form id="giris-formu">
+  <label for="kullanici">Kullanıcı Adı:</label>
+  <input id="kullanici" type="text" required minlength="3" />
+  <button type="submit">Kontrol Et</button>
+</form>
+<p id="sonuc"></p>
+
+<script>
+  document.getElementById("giris-formu").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ad = document.getElementById("kullanici").value.trim();
+    document.getElementById("sonuc").textContent =
+      ad.length >= 3 ? "İstemci kontrolü geçti: " + ad : "En az 3 karakter girin!";
+  });
+</script>`,
+    "Bu kodu bir .html dosyasına kaydedip tarayıcıda aç; F12 geliştirici araçlarından script'i incele.",
+    "e.preventDefault() satırının sayfanın yenilenmesini engellediğini açıklayın.",
+  ),
+  run(
+    "Uygulama 1: Sunucu Tarafı (Python) Form Doğrulama",
+    "web_form_validation",
+    "İstemci (JS) kontrolünü aşan isteklere karşı Python ile sunucu doğrulaması.",
+    "# ornekler listesine yeni bir test girdisi ekleyip sonucu gör.",
+    "Tarayıcıdaki JS kontrolünün her zaman atlatılabileceğini, asıl güvenlik duvarının sunucu tarafı olduğunu vurgulayın.",
+  ),
+  think(
+    "Google Colab Kendi Bilgisayarıma Doğrudan Erişebilir mi?",
+    "Google Colab tarayıcıda açtığımız bir web uygulamasıdır. Colab içinde yazdığımız Python kodu aslında Google'ın bulut sunucusundaki bir Linux konteynerinde çalışır. Bu durumda Colab, kullanıcının izni olmadan C:\\ diskine doğrudan klasör açabilir mi?",
+    "Hayır! Modern tarayıcılar 'Sandbox' (güvenlik sanal alanı) içinde çalışır; hiçbir web sitesi kullanıcının açık izni olmadan bilgisayardaki dosyalara veya kameraya erişemez. Erişim için kullanıcının tarayıcı izni (kamera), dosya indirme/yükleme (files.download/upload) veya Google Drive bağlantısı (drive.mount) vermesi gerekir. Yerel Python çalıştırıldığında ise doğrudan kendi bilgisayarımızda klasör ve dosya oluşturulur.",
+    "Bilgi güvenliği açısından tarayıcı sandbox mimarisini bu örnekle somutlaştırın.",
+  ),
+  code(
+    "Google Colab'da Web Kamerasını Açma ve Fotoğraf Çekme",
+    "Python",
+    String.raw`# Bu kod Google Colab hücresinde çalışır: tarayıcı izniyle kamerayı açar.
+from IPython.display import display, Javascript, Image
+from google.colab.output import eval_js
+from base64 import b64decode
+
+def kamera_fotograf_cek(dosya_adi="kamera_foto.jpg"):
+    js = Javascript('''
+      async function takePhoto() {
+        const div = document.createElement('div');
+        const btn = document.createElement('button');
+        btn.textContent = 'Fotoğraf Çek';
+        div.appendChild(btn);
+        const video = document.createElement('video');
+        video.style.display = 'block';
+        const stream = await navigator.mediaDevices.getUserMedia({video: true});
+        document.body.appendChild(div);
+        div.appendChild(video);
+        video.srcObject = stream;
+        await video.play();
+        await new Promise((resolve) => btn.onclick = resolve);
+        const canvas = document.createElement('canvas');
+        canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+        canvas.getContext('2d').drawImage(video, 0, 0);
+        stream.getVideoTracks()[0].stop();
+        div.remove();
+        return canvas.toDataURL('image/jpeg', 0.8);
+      }
+    ''')
+    display(js)
+    veri = eval_js('takePhoto()')
+    ikili = b64decode(veri.split(',')[1])
+    with open(dosya_adi, 'wb') as f:
+        f.write(ikili)
+    return dosya_adi
+
+# Kullanım: dosya = kamera_fotograf_cek(); display(Image(dosya))`,
+    "Colab defterinde bu hücreyi çalıştır, tarayıcının 'Kamera İzni' uyarısını gözlemle ve çekilen fotoğrafı görüntüle.",
+    "Colab'ın Python ile tarayıcı JavaScript'i arasında eval_js köprüsü kurduğunu açıklayın.",
+  ),
+  code(
+    "Colab'dan Kendi Bilgisayarına / Google Drive'a Klasör ve Dosya Yazma",
+    "Python",
+    String.raw`# Yöntem A: Google Drive bağla (Drive for Desktop kuruluysa PC'ne eşitlenir!)
+from google.colab import drive, files
+from pathlib import Path
+
+drive.mount("/content/drive")
+klasor = Path("/content/drive/MyDrive/BGT_Ders_Klasorum")
+klasor.mkdir(parents=True, exist_ok=True)
+
+dosya = klasor / "colab_rapor.txt"
+dosya.write_text("Colab üzerinden Drive klasörüne yazıldı.\n", encoding="utf-8")
+print("Oluşturuldu:", dosya)
+
+# Yöntem B: Dosyayı doğrudan bilgisayarının İndirilenler klasörüne indir
+files.download(str(dosya))`,
+    "Colab'da çalıştırarak Drive'ında 'BGT_Ders_Klasorum' klasörünün oluştuğunu ve dosyanın bilgisayarına indiğini doğrula.",
+    "Drive + files.download kombinasyonunun Colab'da kalıcı ve yerel erişim için standart yol olduğunu belirtin.",
+  ),
+  run(
+    "Uygulama 2: Yerel Bilgisayarda Klasör Oluşturma ve Dosya Yazma",
+    "local_folder_create",
+    "Path('bgt_ornek_klasor').mkdir() ile çalışma klasörü açıp içine dosya yazma.",
+    "# Bu kodu bilgisayarına indirip 'py' ile çalıştırdığında gerçek klasörün oluştuğunu gör.",
+    "Aynı kodun tarayıcıda sanal belleğe, yerelde ise gerçek diske yazdığını karşılaştırın.",
+  ),
+  s(
+    "Google Colab ile Çalış: Hafta 10 Defteri",
+    "links",
+    {
+      lead: "Kamera açma, Google Drive klasör oluşturma ve dosya indirme kodlarını Colab'da dene.",
+      items: [
+        ["▶ Google Colab'da Aç: Hafta 10 (Colab Kamera & Drive/Bilgisayar Erişimi)", `${COLAB}notebooks/week10/hafta10_web_ve_colab_erisim.ipynb`],
+      ],
+    },
+    "Öğrenciler kamera ve Drive izin diyaloglarını canlı olarak deneyimleyebilir.",
+  ),
+  s(
+    "Mini Quiz 1: Tarayıcı ve Python Güvenlik Sınırı",
+    "quiz",
+    {
+      question: "Web formunda JavaScript ile yapılan doğrulama neden tek başına yeterli değildir?",
+      options: [
+        "Kullanıcı tarayıcıda JavaScript'i devre dışı bırakabilir veya isteği değiştirebilir",
+        "JavaScript metin uzunluğunu ölçemez",
+        "HTML formları Python ile çalışamaz",
+        "CSS doğrulamayı siler",
+      ],
+      answer: 0,
+      explanation: "İstemci tarafı kontrolleri kullanıcı deneyimi içindir; gerçek güvenlik sunucu tarafında (ör. Python) yapılır.",
+    },
+    "Web güvenliği temel sorusu.",
+  ),
+  s(
+    "Mini Quiz 2: Colab'da Kalıcı Klasör Oluşturma",
+    "quiz",
+    {
+      question: "Google Colab oturumu kapandığında dosyaların silinmemesi ve kendi hesabımızdaki klasörde kalması için hangi yöntem kullanılır?",
+      options: [
+        "drive.mount('/content/drive') ile Google Drive bağlamak",
+        "print() ile ekrana yazmak",
+        "Bilgisayarın adını değişkene atamak",
+        "HTML etiketi eklemek",
+      ],
+      answer: 0,
+      explanation: "Colab konteyneri geçicidir; kalıcı klasör ve dosyalar için Google Drive bağlanır veya files.download() ile indirilir.",
+    },
+    "Colab dosya kalıcılığı sorusu.",
+  ),
+  s(
+    "Mini Quiz 3: Tarayıcı Kamera Erişimi",
+    "quiz",
+    {
+      question: "Google Colab'da kamera açılırken tarayıcının kullanıcıya izin penceresi göstermesinin temel nedeni nedir?",
+      options: [
+        "Tarayıcı güvenlik sanal alanı (sandbox) donanım erişimi için açık kullanıcı onayı ister",
+        "Kamera yalnızca geceleri çalışır",
+        "Python kamerayı tanımaz",
+        "Base64 kodu şifreli olduğu için",
+      ],
+      answer: 0,
+      explanation: "Kullanıcının gizliliğini korumak için tarayıcı, getUserMedia çağrısında mutlaka açık izin ister.",
+    },
+    "Tarayıcı güvenliği sorusu.",
+  ),
+  s(
+    "Hafta 10: Kazanım kontrolü",
+    "outcomes",
+    {
+      lead: "Web programlama ve Colab erişim köprüsü konusunun ardından şu kanıtları göster:",
+      items: weeks[9].outcomes,
+    },
+    "Form doğrulama ve Colab Drive/kamera uygulamasını kontrol edin.",
+  ),
+];
+
+export const week11Deck = [
+  makeOutcomes(
+    11,
+    "Algoritma Analizi ve Performans Karşılaştırması",
+    "Aynı problemi çözen iki algoritmadan hangisi büyük veride daha hızlı çalışır? Doğrusal arama, ikili arama ve Big-O kavramını adım sayarak ve grafik çizerek inceleyelim.",
+  ),
+  cards(
+    "Big-O Gösterimine Sezgisel Giriş",
+    [
+      [
+        "O(1) — Sabit Zaman",
+        "Veri 10 da olsa 1 milyon da olsa işlem sayısı değişmez (ör. sözlükten anahtar arama, liste indeksi okuma).",
+      ],
+      [
+        "O(log n) — Logaritmik Zaman",
+        "Her adımda problemi yarıya böler (ör. sıralı listede İkili Arama). 1 milyon elemanda ~20 adım!",
+      ],
+      [
+        "O(n) — Doğrusal Zaman",
+        "Eleman sayısı kadar adım atar (ör. Doğrusal Arama). Veri 10 kat artarsa süre de ~10 kat artar.",
+      ],
+      [
+        "O(n²) — Karesel Zaman",
+        "İç içe iki döngü (ör. Kabarcık Sıralama). 1000 elemanda ~1.000.000 işlem yapar.",
+      ],
+    ],
+    "Algoritmaların büyüme hızı.",
+    "Big-O'nun saniye değil, girdi boyutu (n) büyüdükçe işlem sayısının artış hızı olduğunu vurgulayın.",
+  ),
+  run(
+    "Uygulama 1: Doğrusal Arama vs İkili Arama Adım Sayımı",
+    "search_comparison",
+    "1024 elemanlık listede 999 sayısını bulmak için gereken adım sayılarının karşılaştırılması.",
+    "# aranan değerini 1 ve 512 yaparak adım sayılarını karşılaştır.",
+    "İkili aramanın yalnızca SIRALI listelerde çalıştığını mutlaka hatırlatın.",
+  ),
+  run(
+    "Uygulama 2: Kabarcık Sıralama (Bubble Sort) ve sorted()",
+    "sorting_basics",
+    "İç içe döngüyle sıralama ve karşılaştırma sayısının gözlemlenmesi.",
+    "# gecikmeler listesine daha fazla sayı ekleyerek karşılaştırma sayısının n² ile nasıl büyüdüğünü gör.",
+    "Python'un yerleşik sorted() fonksiyonunun Timsort (O(n log n)) kullandığını belirtin.",
+  ),
+  code(
+    "Matplotlib ile Big-O Karşılaştırma Grafiği",
+    "Python",
+    String.raw`# O(n) ve O(log2 n) büyüme eğrilerini aynı grafikte görelim (Colab)
+import numpy as np
+import matplotlib.pyplot as plt
+
+n = np.arange(1, 101)
+dogrusal = n                 # O(n)
+ikili = np.log2(n)           # O(log n)
+
+plt.plot(n, dogrusal, label="Doğrusal Arama O(n)")
+plt.plot(n, ikili, label="İkili Arama O(log n)")
+plt.title("Veri Boyutu Büyüdükçe Adım Sayısı")
+plt.xlabel("Eleman Sayısı (n)")
+plt.ylabel("Adım Sayısı")
+plt.legend()
+plt.grid(True)
+plt.show()`,
+    "n üst sınırını 100 yerine 1000 yaparak aradaki farkın nasıl açıldığını Colab'da gözlemle.",
+    "Grafik, logaritmik büyümenin doğrusal büyümeye göre ne kadar verimli olduğunu tek bakışta gösterir.",
+  ),
+  s(
+    "Google Colab ile Çalış: Hafta 11 Defteri",
+    "links",
+    {
+      lead: "Arama, sıralama ve Big-O grafik karşılaştırmasını Colab'da çalıştır.",
+      items: [
+        ["▶ Google Colab'da Aç: Hafta 11 (Algoritma Analizi & Big-O Grafiği)", `${COLAB}notebooks/week11/hafta11_algoritma_analizi.ipynb`],
+      ],
+    },
+    "Öğrenciler n değerini değiştirip eğrileri karşılaştırabilir.",
+  ),
+  s(
+    "Mini Quiz 1: İkili Arama Önkoşulu",
+    "quiz",
+    {
+      question: "İkili aramanın (Binary Search) doğru çalışabilmesi için verinin sahip olması gereken zorunlu özellik nedir?",
+      options: ["Veri sıralı olmalıdır", "Veri yalnızca negatif olmalıdır", "Liste uzunluğu çift olmalıdır", "Elemanlar metin olmalıdır"],
+      answer: 0,
+      explanation: "İkili arama ortadaki elemana bakarak sol veya sağ yarıyı eler; bu yalnızca sıralı veride geçerlidir.",
+    },
+    "Binary search sorusu.",
+  ),
+  s(
+    "Mini Quiz 2: 1 Milyon Elemanda İkili Arama",
+    "quiz",
+    {
+      question: "Yaklaşık 1.000.000 (≈ 2²⁰) elemanlı sıralı bir listede ikili arama en fazla kaç adımda sonuca ulaşır?",
+      options: ["Yaklaşık 20 adım", "500.000 adım", "1.000.000 adım", "100.000 adım"],
+      answer: 0,
+      explanation: "log2(1.048.576) = 20 olduğu için her adımda yarıya bölerek en fazla 20 adımda sonuca ulaşılır.",
+    },
+    "O(log n) hesaplama sorusu.",
+  ),
+  s(
+    "Mini Quiz 3: İç İçe Döngü Karmaşıklığı",
+    "quiz",
+    {
+      question: "Her elemanı diğer tüm elemanlarla karşılaştıran iç içe iki döngünün zaman karmaşıklığı genellikle nedir?",
+      options: ["O(n²)", "O(1)", "O(log n)", "O(n)"],
+      answer: 0,
+      explanation: "n elemanlı bir döngü içinde yine n adımlık bir döngü çalışması n * n = O(n²) karmaşıklık üretir.",
+    },
+    "Big-O sorusu.",
+  ),
+  s(
+    "Hafta 11: Kazanım kontrolü",
+    "outcomes",
+    {
+      lead: "Algoritma analizi konusunun ardından şu kanıtları göster:",
+      items: weeks[10].outcomes,
+    },
+    "Öğrencilerin adım sayımı ve Big-O yorumlarını değerlendirin.",
+  ),
+];
+
+export const week12Deck = [
+  makeOutcomes(
+    12,
+    "Güvenli Programlama ve Python Güvenlik Kütüphaneleri",
+    "Dış girdilere neden güvenmemeliyiz? Python'un temel güvenlik kütüphanelerini (secrets, hashlib, hmac, ipaddress, html, cryptography) ve Scikit-learn ile basit anomali tespitini uygulayalım.",
+  ),
+  cards(
+    "Güvenli Programlamanın 4 Temel İlkesi",
+    [
+      [
+        "1. Dış Girdiye Asla Güvenme",
+        "Kullanıcıdan, formdan, dosyadan veya ağdan gelen her veri önce doğrulanmalı ve temizlenmelidir.",
+      ],
+      [
+        "2. Sırları Koddan Ayrı Tut",
+        "API anahtarları ve parolalar kaynak koda (GitHub'a!) yazılmaz; ortam değişkeninden (.env) okunur.",
+      ],
+      [
+        "3. Doğru Kütüphaneyi Seç",
+        "Token için random değil secrets; parola için düz SHA-256 değil tuzlu pbkdf2_hmac / bcrypt kullanılır.",
+      ],
+      [
+        "4. Kodlama ≠ Şifreleme",
+        "Base64 veriyi gizlemez, yalnızca taşır. Gizlilik için cryptography (Fernet/AES) gerekir.",
+      ],
+    ],
+    "Güvenli yazılım geliştirme refleksi.",
+    "Kaynak koda yazılan şifrelerin Git geçmişinde sonsuza dek kaldığını hatırlatın.",
+  ),
+  run(
+    "Uygulama 1: secrets ile Güvenli Parola ve API Token Üretimi",
+    "secrets_token_gen",
+    "Kriptografik rastgelelik sağlayan secrets modülü ile parola ve token üretimi.",
+    "# Parola uzunluğunu 16 yaparak çıktıyı incele.",
+    "random modülünün tahmin edilebilir olduğunu, güvenlikte asla kullanılmaması gerektiğini vurgulayın.",
+  ),
+  run(
+    "Uygulama 2: hashlib ve hmac ile Bütünlük ve Tuzlu Parola",
+    "hashlib_hmac_demo",
+    "SHA-256 ile bütünlük kontrolü, pbkdf2_hmac ile tuzlanmış parola özeti ve compare_digest.",
+    "# orijinal metinde tek bir harf değiştirerek özetin nasıl tamamen değiştiğini gör.",
+    "Çığ etkisini (avalanche effect) ve zamanlama saldırısını (timing attack) özetleyin.",
+  ),
+  run(
+    "Uygulama 3: ipaddress, base64 ve html.escape",
+    "security_libs_trio",
+    "IP/alt ağ doğrulama, Base64 kodlama ve XSS saldırılarına karşı html.escape koruması.",
+    "# adaylar listesine kendi IP adresini veya yeni bir HTML etiketi ekle.",
+    "Üç kütüphanenin de standart Python ile hazır geldiğini belirtin.",
+  ),
+  code(
+    "cryptography (Fernet) ile Basit Simetrik Şifreleme (Colab)",
+    "Python",
+    String.raw`# Google Colab'da hazır (yerelde: pip install cryptography)
+from cryptography.fernet import Fernet
+
+anahtar = Fernet.generate_key()       # Gizli anahtar (kod içine gömülmez!)
+kasa = Fernet(anahtar)
+
+gizli_mesaj = "BGT-1009 Gizli Sınav Notu".encode("utf-8")
+sifreli = kasa.encrypt(gizli_mesaj)
+cozulen = kasa.decrypt(sifreli).decode("utf-8")
+
+print("Şifreli:", sifreli[:35], "...")
+print("Çözülen:", cozulen)`,
+    "Colab'da çalıştır; ardından yanlış bir anahtar ile decrypt() deneyerek InvalidToken hatasını gör.",
+    "Simetrik şifrelemede şifreleyen ve çözen tarafların aynı gizli anahtarı kullandığını gösterin.",
+  ),
+  code(
+    "Scikit-learn ile Çok Basit Anomali (Şüpheli Giriş) Tahmini (Colab)",
+    "Python",
+    String.raw`# En basit makine öğrenmesi örneği: Karar Ağacı ile şüpheli giriş tespiti
+from sklearn.tree import DecisionTreeClassifier
+
+# Özellikler: [hatali_deneme_sayisi, gece_saati_mi (0/1)]
+X = [[0, 0], [1, 0], [0, 1], [5, 1], [6, 0], [8, 1]]
+# Etiketler: 0 = Normal, 1 = Şüpheli
+y = [0, 0, 0, 1, 1, 1]
+
+model = DecisionTreeClassifier()
+model.fit(X, y)
+
+yeni_olay = [[4, 1]]   # 4 hatalı deneme, gece saati
+tahmin = model.predict(yeni_olay)[0]
+print("Tahmin:", "ŞÜPHELİ GİRİŞ!" if tahmin == 1 else "Normal")`,
+    "yeni_olay değerini [1, 0] ve [7, 0] olarak değiştirip modelin kararını Colab'da gözlemle.",
+    "Scikit-learn'ün fit() (öğren) ve predict() (tahmin et) kalıbını en yalın haliyle tanıtın.",
+  ),
+  ai(
+    "🤖 YZ ile Çalış: Güvensiz Kodu Denetle",
+    "Aşağıdaki kodda 3 güvenlik hatası bırakıyorum: 1) parola == '1234', 2) random.randint ile oturum token'ı üretme, 3) API anahtarını koda yazma. Bunların her birinin neden riskli olduğunu ve hangi Python kütüphanesiyle düzeltileceğini açıkla.",
+    "Önce güvenlik açıklarını kendin bul, sonra YZ ile karşılaştır.",
+    "Güvenlik kod incelemesi alışkanlığı kazandırın.",
+  ),
+  s(
+    "Google Colab ile Çalış: Hafta 12 Defteri",
+    "links",
+    {
+      lead: "secrets, hashlib, Fernet şifreleme ve Scikit-learn anomali tahminini Colab'da dene.",
+      items: [
+        ["▶ Google Colab'da Aç: Hafta 12 (Güvenlik Kütüphaneleri & Scikit-learn)", `${COLAB}notebooks/week12/hafta12_guvenlik_kutuphaneleri.ipynb`],
+      ],
+    },
+    "Fernet ve Scikit-learn örnekleri Colab'da kurulumsuz çalışır.",
+  ),
+  s(
+    "Mini Quiz 1: Rastgele Token Üretimi",
+    "quiz",
+    {
+      question: "Parola sıfırlama bağlantısı veya API anahtarı üretirken Python'da hangi modül kullanılmalıdır?",
+      options: ["secrets", "random", "math", "time"],
+      answer: 0,
+      explanation: "secrets modülü kriptografik olarak güvenli rastgele değerler üretir; random tahmin edilebilir.",
+    },
+    "secrets vs random sorusu.",
+  ),
+  s(
+    "Mini Quiz 2: Base64 ve Şifreleme Farkı",
+    "quiz",
+    {
+      question: "Base64 ile kodlanmış bir metin için aşağıdakilerden hangisi doğrudur?",
+      options: [
+        "Şifreleme değildir; anahtar olmadan herkes tarafından çözülebilir",
+        "AES kadar güvenli bir şifrelemedir",
+        "Yalnızca tek yönlüdür, geri çevrilemez",
+        "Parola saklamak için en güvenli yöntemdir",
+      ],
+      answer: 0,
+      explanation: "Base64 yalnızca ikili veriyi metin olarak taşımaya yarar, gizlilik sağlamaz.",
+    },
+    "Base64 sorusu.",
+  ),
+  s(
+    "Mini Quiz 3: XSS Koruması",
+    "quiz",
+    {
+      question: "Kullanıcıdan alınan '<script>alert(1)</script>' metnini web sayfasında zararsız düz metin olarak göstermek için Python'da ne kullanılır?",
+      options: ["html.escape()", "base64.b64encode()", "int()", "os.mkdir()"],
+      answer: 0,
+      explanation: "html.escape() < ve > işaretlerini &lt; ve &gt; varlıklarına çevirerek tarayıcının script çalıştırmasını engeller.",
+    },
+    "html.escape sorusu.",
+  ),
+  s(
+    "Hafta 12: Kazanım kontrolü",
+    "outcomes",
+    {
+      lead: "Güvenli programlama konusunun ardından şu kanıtları göster:",
+      items: weeks[11].outcomes,
+    },
+    "Öğrencilerin güvenlik kütüphanesi seçimlerini değerlendirin.",
+  ),
+];
+
+export const week13Deck = [
+  makeOutcomes(
+    13,
+    "Debugging, Test ve Kod İnceleme",
+    "Bir hatayı şansa bırakmadan nasıl yeniden üretiriz? assert ve unittest ile nasıl otomatik testler yazar, kod incelemesi yapar ve YZ önerilerini bağımsız testle nasıl doğrularız?",
+  ),
+  cards(
+    "Hata Ayıklama (Debugging) Döngüsü",
+    [
+      [
+        "1. Yeniden Üret (Reproduce)",
+        "Hatayı her seferinde tetikleyen en küçük girdi örneğini bul (ör. boş liste [], 0 veya negatif sayı).",
+      ],
+      [
+        "2. İzole Et (Isolate)",
+        "Hatanın tam olarak hangi satırda ve hangi değişken değerinde oluştuğunu print/f'{x=}' ile gör.",
+      ],
+      [
+        "3. Düzelt (Fix)",
+        "Belirtiyi değil kök nedeni düzelt (ör. erken çıkış / guard clause ekle).",
+      ],
+      [
+        "4. Test Ekle (Regression Test)",
+        "Aynı hatanın gelecekte tekrar oluşmaması için o girdiyi birim teste ekle.",
+      ],
+    ],
+    "Sistematik hata bulma yöntemi.",
+    "Rastgele kod değiştirerek deneme-yanılma yapmak yerine bilimsel yaklaşımı teşvik edin.",
+  ),
+  run(
+    "Uygulama 1: Sınır Durum Hatasını Bulma ve Düzeltme",
+    "debugging_edge_case",
+    "Boş listede ZeroDivisionError üreten fonksiyonun guard clause ve assert ile düzeltilmesi.",
+    "# Fonksiyona [100] tek elemanlı testini de assert ile ekle.",
+    "Boş girdi, tek eleman ve negatif değerlerin klasik sınır testleri olduğunu vurgulayın.",
+  ),
+  run(
+    "Uygulama 2: assert ve unittest ile Otomatik Birim Test",
+    "unittest_basics",
+    "Normal, sınır (1, 0, 65536) ve geçersiz tür (True, '443') testlerini çalıştırma.",
+    "# TestPortDogrulama sınıfına negatif port (-5) testi ekle.",
+    "isinstance(True, int) == True tuzağının test sayesinde nasıl yakalandığını gösterin.",
+  ),
+  cards(
+    "Kod İnceleme (Code Review) ve GitHub Issues",
+    [
+      [
+        "Okunabilirlik",
+        "Değişken ve fonksiyon adları ne yaptığını açıkça anlatıyor mu?",
+      ],
+      [
+        "Sınır ve Hata Kontrolleri",
+        "Boş girdi, 0, None veya yanlış tür geldiğinde program çöküyor mu?",
+      ],
+      [
+        "Güvenlik Kontrolü",
+        "Kodda unutulmuş parola/token, doğrulanmamış girdi veya güvensiz dosya yolu var mı?",
+      ],
+      [
+        "GitHub Issues",
+        "Bulunan hatayı 'Yeniden üretme adımları + Beklenen sonuç + Gerçek sonuç' biçiminde kaydet.",
+      ],
+    ],
+    "Ekip kalitesini ve güvenliğini artıran inceleme alışkanlığı.",
+    "İyi bir hata kaydının (GitHub Issue) nasıl yazıldığını özetleyin.",
+  ),
+  ai(
+    "🤖 YZ ile Çalış: YZ Kodunu Testle Denetle",
+    "Bana verilen bir IP adresinin geçerli IPv4 olup olmadığını kontrol eden bir Python fonksiyonu yaz. Ardından bu fonksiyonu zorlayacak 5 sınır durum (edge case) öner.",
+    "YZ'nin yazdığı kodu körü körüne kabul etme; kendi unittest testlerini yazıp '001.2.3.4', '', '256.1.1.1' ile sına.",
+    "YZ'nin ürettiği kodda bile sınır hataları olabileceğini testle kanıtlayın.",
+  ),
+  s(
+    "Google Colab ile Çalış: Hafta 13 Defteri",
+    "links",
+    {
+      lead: "Birim test ve hata ayıklama örneklerini Colab'da çalıştır.",
+      items: [
+        ["▶ Google Colab'da Aç: Hafta 13 (Test ve Debugging)", `${COLAB}notebooks/week13/hafta13_test_ve_debugging.ipynb`],
+      ],
+    },
+    "Öğrenciler Colab'da unittest çıktısını gözlemleyebilir.",
+  ),
+  s(
+    "Mini Quiz 1: assert İfadesi",
+    "quiz",
+    {
+      question: "Python'da 'assert toplam == 10' satırı çalıştırıldığında toplam 8 ise ne olur?",
+      options: [
+        "AssertionError hatası fırlatılır",
+        "toplam otomatik olarak 10 yapılır",
+        "Sessizce geçer",
+        "SyntaxError verir",
+      ],
+      answer: 0,
+      explanation: "assert koşulu False olduğunda AssertionError fırlatarak testin başarısız olduğunu bildirir.",
+    },
+    "assert davranışı sorusu.",
+  ),
+  s(
+    "Mini Quiz 2: Sınır Değer (Edge Case) Seçimi",
+    "quiz",
+    {
+      question: "1 ile 100 arasındaki sayıları kabul eden bir fonksiyonu test ederken hangi değer kümesi sınırları en iyi sınar?",
+      options: ["0, 1, 100, 101", "20, 40, 60, 80", "50, 50, 50", "10, 20, 30"],
+      answer: 0,
+      explanation: "Sınır değer analizinde geçerli aralığın tam kenarları (1, 100) ve bir adım dışındakiler (0, 101) test edilir.",
+    },
+    "Boundary value analysis sorusu.",
+  ),
+  s(
+    "Mini Quiz 3: Python'da bool ve int Tuzağı",
+    "quiz",
+    {
+      question: "Python'da isinstance(True, int) ifadesinin sonucu nedir?",
+      options: ["True (çünkü bool, int'in alt sınıfıdır)", "False", "None", "TypeError"],
+      answer: 0,
+      explanation: "Python'da bool türü int'ten türetilmiştir; bu yüzden tam sayı doğrulamasında isinstance(x, bool) ayrıca elenmelidir.",
+    },
+    "Tip kontrolü sınır sorusu.",
+  ),
+  s(
+    "Hafta 13: Kazanım kontrolü",
+    "outcomes",
+    {
+      lead: "Debugging, test ve kod inceleme konusunun ardından şu kanıtları göster:",
+      items: weeks[12].outcomes,
+    },
+    "Öğrencilerin test senaryolarını ve hata düzeltme açıklamalarını değerlendirin.",
+  ),
+];

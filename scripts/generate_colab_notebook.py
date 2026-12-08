@@ -1,60 +1,110 @@
-# Hafta 8 örneklerini tek tıkla Google Colab'da çalıştıran etkileşimli Jupyter Notebook (.ipynb) üretici
+# Hafta 8-13 örneklerini Google Colab'da tek tıkla çalıştırılabilir .ipynb defterlerine dönüştürür.
 import json
 from pathlib import Path
 
-notebook = {
-    "cells": [
-        {
-            "cell_type": "markdown",
-            "metadata": {},
-            "source": [
-                "# 🛡️ BGT-1009 Programlamaya Giriş\n",
-                "## 08. Hafta: Dosyalar ve Hata Yönetimi (Google Colab Uyumlu)\n",
-                "\n",
-                "Bu defter ÇOMÜ Bilgisayar Güvenliği Programlamaya Giriş dersi 8. hafta uygulamalarını içerir.\n",
-                "- Tüm örnekler **bağımsızdır** ve kendi sentetik verisini otomatik oluşturur.\n",
-                "- `pathlib.Path` kullanıldığı için Google Colab, Jupyter Notebook ve yerel ortamlarda sıfır ayarla çalışır.\n",
-                "\n",
-                "[Ders web sitesine git](https://cyasar.github.io/prg/#/hafta/8/sunum/1)"
-            ]
-        }
+COLAB_EXTRAS = {
+    9: [
+        (
+            "NumPy'a İlk Adım (Dizi ve İstatistik)",
+            "import numpy as np\n\npaketler = np.array([120, 450, 300, 130, 800])\nprint('Dizi    :', paketler)\nprint('Toplam  :', np.sum(paketler))\nprint('Ortalama:', np.mean(paketler))\nprint('2 katı  :', paketler * 2)\n",
+        ),
+        (
+            "Matplotlib 1: En Basit Çizgi Grafik",
+            "import matplotlib.pyplot as plt\n\nsaatler = [1, 2, 3, 4, 5]\nuyarilar = [3, 7, 4, 12, 6]\n\nplt.plot(saatler, uyarilar, marker='o')\nplt.title('Saatlik Güvenlik Uyarıları')\nplt.xlabel('Saat')\nplt.ylabel('Uyarı Sayısı')\nplt.grid(True)\nplt.show()\n",
+        ),
+        (
+            "Matplotlib 2: En Basit Sütun (Bar) ve Pasta (Pie) Grafiği",
+            "import matplotlib.pyplot as plt\n\ngunler = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum']\nsaldirilar = [12, 19, 7, 25, 14]\n\nplt.figure(figsize=(6, 3))\nplt.bar(gunler, saldirilar, color='steelblue')\nplt.title('Günlere Göre Engellenen İstekler')\nplt.ylabel('Adet')\nplt.show()\n\nturler = ['SSH', 'HTTP', 'DNS']\noranlar = [50, 35, 15]\nplt.figure(figsize=(4, 4))\nplt.pie(oranlar, labels=turler, autopct='%1.0f%%')\nplt.title('Saldırı Türü Dağılımı')\nplt.show()\n",
+        ),
+        (
+            "Pandas: Tablo (DataFrame) Oluşturma ve Filtreleme",
+            "import pandas as pd\n\nveri = {\n    'kullanici': ['ayse', 'mehmet', 'mehmet', 'zeynep'],\n    'durum': ['OK', 'FAIL', 'FAIL', 'OK'],\n    'boyut_kb': [12, 4, 4, 850],\n}\ntablo = pd.DataFrame(veri)\ndisplay(tablo)\nprint('\\nYalnızca FAIL satırları:')\ndisplay(tablo[tablo['durum'] == 'FAIL'])\nprint('Ortalama boyut (KB):', tablo['boyut_kb'].mean())\n",
+        ),
     ],
-    "metadata": {
-        "colab": {
-            "name": "BGT_Hafta08_Dosyalar_ve_Hata_Yonetimi.ipynb",
-            "provenance": []
-        },
-        "kernelspec": {
-            "display_name": "Python 3",
-            "name": "python3"
-        },
-        "language_info": {
-            "name": "python"
-        }
-    },
-    "nbformat": 4,
-    "nbformat_minor": 0
+    10: [
+        (
+            "Google Colab'da Web Kamerasını Açma ve Fotoğraf Çekme",
+            "from IPython.display import display, Javascript, Image\nfrom google.colab.output import eval_js\nfrom base64 import b64decode\n\ndef kamera_fotograf_cek(dosya_adi='kamera_foto.jpg'):\n    js = Javascript('''\n      async function takePhoto() {\n        const div = document.createElement('div');\n        const btn = document.createElement('button');\n        btn.textContent = 'Fotoğraf Çek';\n        div.appendChild(btn);\n        const video = document.createElement('video');\n        video.style.display = 'block';\n        const stream = await navigator.mediaDevices.getUserMedia({video: true});\n        document.body.appendChild(div);\n        div.appendChild(video);\n        video.srcObject = stream;\n        await video.play();\n        await new Promise((resolve) => btn.onclick = resolve);\n        const canvas = document.createElement('canvas');\n        canvas.width = video.videoWidth; canvas.height = video.videoHeight;\n        canvas.getContext('2d').drawImage(video, 0, 0);\n        stream.getVideoTracks()[0].stop();\n        div.remove();\n        return canvas.toDataURL('image/jpeg', 0.8);\n      }\n    ''')\n    display(js)\n    veri = eval_js('takePhoto()')\n    ikili = b64decode(veri.split(',')[1])\n    with open(dosya_adi, 'wb') as f:\n        f.write(ikili)\n    return dosya_adi\n\n# Aşağıdaki yorumu kaldırıp çalıştırabilirsiniz (Colab'da kamera izni ister):\n# dosya = kamera_fotograf_cek()\n# display(Image(dosya))\n",
+        ),
+        (
+            "Google Colab'dan Google Drive'a Klasör Açıp Dosya Yazma + İndirme",
+            "from pathlib import Path\n\n# Google Colab'da çalıştırırken aşağıdaki satırların yorumunu açın:\n# from google.colab import drive, files\n# drive.mount('/content/drive')\n# klasor = Path('/content/drive/MyDrive/BGT_Ders_Klasorum')\n# klasor.mkdir(parents=True, exist_ok=True)\n# dosya = klasor / 'colab_rapor.txt'\n# dosya.write_text('Colab üzerinden Drive klasörüne yazıldı.\\n', encoding='utf-8')\n# files.download(str(dosya))\nprint('Colab Drive ve İndirme şablonu hazır.')\n",
+        ),
+    ],
+    11: [
+        (
+            "Matplotlib ile Big-O Karşılaştırma Grafiği: O(n) vs O(log n)",
+            "import numpy as np\nimport matplotlib.pyplot as plt\n\nn = np.arange(1, 101)\nplt.plot(n, n, label='Doğrusal Arama O(n)')\nplt.plot(n, np.log2(n), label='İkili Arama O(log n)')\nplt.title('Veri Boyutu Büyüdükçe Adım Sayısı')\nplt.xlabel('Eleman Sayısı (n)')\nplt.ylabel('Adım Sayısı')\nplt.legend()\nplt.grid(True)\nplt.show()\n",
+        ),
+    ],
+    12: [
+        (
+            "cryptography (Fernet) ile Basit Simetrik Şifreleme",
+            "from cryptography.fernet import Fernet\n\nanahtar = Fernet.generate_key()\nkasa = Fernet(anahtar)\n\ngizli_mesaj = 'BGT-1009 Gizli Sınav Notu'.encode('utf-8')\nsifreli = kasa.encrypt(gizli_mesaj)\ncozulen = kasa.decrypt(sifreli).decode('utf-8')\n\nprint('Şifreli:', sifreli[:35], '...')\nprint('Çözülen:', cozulen)\n",
+        ),
+        (
+            "Scikit-learn ile Çok Basit Anomali (Şüpheli Giriş) Tahmini",
+            "from sklearn.tree import DecisionTreeClassifier\n\n# Özellikler: [hatali_deneme_sayisi, gece_saati_mi (0/1)]\nX = [[0, 0], [1, 0], [0, 1], [5, 1], [6, 0], [8, 1]]\ny = [0, 0, 0, 1, 1, 1]  # 0 = Normal, 1 = Şüpheli\n\nmodel = DecisionTreeClassifier()\nmodel.fit(X, y)\n\nyeni_olay = [[4, 1]]\ntahmin = model.predict(yeni_olay)[0]\nprint('Tahmin:', 'ŞÜPHELİ GİRİŞ!' if tahmin == 1 else 'Normal')\n",
+        ),
+    ],
 }
 
-files = sorted(Path("examples/week08").glob("*.py"))
-for py_file in files:
-    code = py_file.read_text(encoding="utf-8")
-    title = py_file.stem.replace("_", " ").title()
-    notebook["cells"].append({
-        "cell_type": "markdown",
-        "metadata": {},
-        "source": [f"### 📌 Örnek: {py_file.name} ({title})"]
-    })
-    notebook["cells"].append({
-        "cell_type": "code",
-        "execution_count": None,
-        "metadata": {},
-        "outputs": [],
-        "source": [line + "\n" for line in code.splitlines()]
-    })
+SPECS = [
+    (8, "hafta08_dosyalar_ve_hata_yonetimi.ipynb", "08. Hafta: Dosyalar ve Hata Yönetimi"),
+    (9, "hafta09_moduler_kutuphaneler_grafikler.ipynb", "09. Hafta: Modüler Programlama, NumPy, Pandas, Matplotlib ve GitHub"),
+    (10, "hafta10_web_ve_colab_erisim.ipynb", "10. Hafta: Web Programlama ve Colab Kamera / Klasör Erişimi"),
+    (11, "hafta11_algoritma_analizi.ipynb", "11. Hafta: Algoritma Analizi ve Big-O Grafiği"),
+    (12, "hafta12_guvenlik_kutuphaneleri.ipynb", "12. Hafta: Güvenli Programlama, Güvenlik Kütüphaneleri ve Scikit-learn"),
+    (13, "hafta13_test_ve_debugging.ipynb", "13. Hafta: Debugging, Birim Test (unittest) ve Kod İnceleme"),
+]
 
-notebooks_dir = Path("notebooks/week08")
-notebooks_dir.mkdir(parents=True, exist_ok=True)
-output_path = notebooks_dir / "hafta08_dosyalar_ve_hata_yonetimi.ipynb"
-output_path.write_text(json.dumps(notebook, indent=2, ensure_ascii=False), encoding="utf-8")
-print(f"Başarıyla oluşturuldu: {output_path} ({len(files)} kod hücresi)")
+for week_num, filename, title in SPECS:
+    nb = {
+        "cells": [
+            {
+                "cell_type": "markdown",
+                "metadata": {},
+                "source": [
+                    "# 🛡️ BGT-1009 Programlamaya Giriş\n",
+                    f"## {title} (Google Colab Uyumlu)\n\n",
+                    "Bu defter ÇOMÜ Bilgi Güvenliği Teknolojisi Programlamaya Giriş dersi uygulamalarını içerir.\n\n",
+                    f"[Ders web sitesine git](https://cyasar.github.io/prg/#/hafta/{week_num}/sunum/1)",
+                ],
+            }
+        ],
+        "metadata": {
+            "colab": {"name": filename, "provenance": []},
+            "kernelspec": {"display_name": "Python 3", "name": "python3"},
+            "language_info": {"name": "python"},
+        },
+        "nbformat": 4,
+        "nbformat_minor": 0,
+    }
+
+    py_files = sorted(Path(f"examples/week{week_num:02d}").glob("*.py"))
+    for py_file in py_files:
+        code_text = py_file.read_text(encoding="utf-8")
+        nb["cells"].append({"cell_type": "markdown", "metadata": {}, "source": [f"### 📌 Örnek: {py_file.name}"]})
+        nb["cells"].append({
+            "cell_type": "code",
+            "execution_count": None,
+            "metadata": {},
+            "outputs": [],
+            "source": [line + "\n" for line in code_text.splitlines()],
+        })
+
+    for extra_title, extra_code in COLAB_EXTRAS.get(week_num, []):
+        nb["cells"].append({"cell_type": "markdown", "metadata": {}, "source": [f"### 📊 Colab Uygulaması: {extra_title}"]})
+        nb["cells"].append({
+            "cell_type": "code",
+            "execution_count": None,
+            "metadata": {},
+            "outputs": [],
+            "source": [line + "\n" for line in extra_code.splitlines()],
+        })
+
+    out_dir = Path(f"notebooks/week{week_num:02d}")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / filename
+    out_path.write_text(json.dumps(nb, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Oluşturuldu: {out_path} ({len(py_files)} py + {len(COLAB_EXTRAS.get(week_num, []))} Colab hücresi)")

@@ -51,6 +51,13 @@ const outcomes = (id) =>
   );
 
 import { week08Deck } from "./deck-week08.js";
+import {
+  week09Deck,
+  week10Deck,
+  week11Deck,
+  week12Deck,
+  week13Deck,
+} from "./deck-week09-13.js";
 
 export const decks = {
   1: [
@@ -3770,4 +3777,9 @@ print(db.ad, "->", db.port_sayisi(), "açık port")`,
     ),
   ],
   8: week08Deck,
+  9: week09Deck,
+  10: week10Deck,
+  11: week11Deck,
+  12: week12Deck,
+  13: week13Deck,
 };

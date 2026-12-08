@@ -2,15 +2,15 @@ const row = (id, title, theory, lab, outcomes) => ({
   id,
   title,
   short: title,
-  theme: id <= 8 ? "Etkileşimli ders" : "Dönem planı",
-  ready: id <= 8,
+  theme: id <= 13 ? "Etkileşimli ders" : "Dönem planı",
+  ready: id <= 13,
   theory,
   lab,
   outcomes,
   deliverable: "Algoritma, çalışan örnek ve test sonucu.",
   assessment:
     "Çözümünü açıklar, yeni bir girdiyle sınar ve küçük bir değişikliği uygular.",
-  alignment: id <= 8 ? ["A", "B", "D", "E"] : ["A", "B", "C", "D", "E"],
+  alignment: id <= 13 ? ["A", "B", "D", "E"] : ["A", "B", "C", "D", "E"],
 });
 export const curriculum = [
   row(
@@ -108,24 +108,24 @@ export const curriculum = [
   ),
   row(
     9,
-    "Modüler programlama ve GitHub",
-    "Python modülleri, package, Git, repository, commit ve branch.",
-    "Küçük aracı modüllere ayır ve bir dalda değişiklik geliştir.",
+    "Modüler programlama, Kütüphaneler (NumPy, Pandas, Matplotlib) ve GitHub",
+    "Python modülleri, en çok kullanılan kütüphaneler (NumPy, Pandas, Matplotlib, Scikit-learn), basit grafik çizimleri, Git, repository, commit ve branch.",
+    "Küçük aracı modüllere ayır; Colab'da NumPy/Pandas ile veri özetle ve Matplotlib ile en basit çizgi/sütun grafiklerini çiz.",
     [
-      "Modül ile package kavramını ayırt eder.",
-      "Anlamlı bir commit oluşturur.",
-      "Dal üzerinde değişiklik geliştirip geçmişini açıklar.",
+      "Modül ile package kavramını ayırt eder ve yaygın Python kütüphanelerini tanır.",
+      "NumPy ve Matplotlib kullanarak en basit çizgi ve sütun grafiklerini çizer.",
+      "Anlamlı bir commit oluşturur, dal üzerinde değişiklik geliştirip geçmişini açıklar.",
     ],
   ),
   row(
     10,
-    "Web programlamaya giriş",
-    "HTML, CSS, JavaScript, DOM, event, form; Python ve JavaScript çalışma ortamları.",
-    "Python algoritmasının giriş ve sonuç alanlarını web arayüzüyle modelle.",
+    "Web programlamaya giriş ve Colab Erişim Köprüsü",
+    "HTML, CSS, JavaScript, DOM, event, form; Python/Colab üzerinden kamera açma, Google Drive ve bilgisayarda klasör/dosya oluşturma.",
+    "Python form doğrulama mantığını web arayüzüyle modelle; Colab'da kamera ve yerel/Drive klasör erişimini dene.",
     [
-      "Erişilebilir bir HTML formu kurar.",
-      "JavaScript olaylarıyla sonucu günceller.",
-      "Tarayıcı ile Python çalışma ortamının farklarını açıklar.",
+      "Erişilebilir bir HTML formu kurar ve kullanıcı girdisini doğrular.",
+      "Tarayıcı ile Python/Colab çalışma ortamlarının güvenlik sınırlarını (sandbox) açıklar.",
+      "Colab üzerinden kamera erişimi, Drive bağlantısı ve bilgisayarda klasör/dosya yazma yöntemlerini uygular.",
     ],
   ),
   row(
@@ -141,13 +141,13 @@ export const curriculum = [
   ),
   row(
     12,
-    "Güvenli programlamaya giriş",
-    "Güvenilmeyen veri, input validation, secrets, parola saklama ve web güvenliği farkındalığı.",
-    "Örnek kodda veri doğrulama ve yanlış sır saklama davranışlarını incele.",
+    "Güvenli programlama ve Python güvenlik kütüphaneleri",
+    "Güvenilmeyen veri, input validation, secrets, hashlib/hmac, ipaddress, base64, html.escape, cryptography ve Scikit-learn ile basit anomali sınıflandırma.",
+    "Python güvenlik kütüphanelerini (secrets, hashlib, ipaddress) uygula ve Colab'da Fernet + Scikit-learn örneğini çalıştır.",
     [
-      "Dış girdiyi neden doğrulamak gerektiğini açıklar.",
-      "Sırları kaynak koddan ayrı tutmanın gerekçesini söyler.",
-      "Eğitimsel parola kontrolü ile gerçek kimlik doğrulamayı ayırt eder.",
+      "Dış girdiyi neden doğrulamak gerektiğini açıklar ve temel güvenlik kütüphanelerini kullanır.",
+      "Sırları kaynak koddan ayrı tutmanın ve secrets ile token üretmenin gerekçesini söyler.",
+      "Eğitimsel parola kontrolü ile tuzlanmış PBKDF2/HMAC kimlik doğrulamayı ayırt eder.",
     ],
   ),
   row(
@@ -181,4 +181,9 @@ curriculum[4].short = "Diziler ve listeler";
 curriculum[5].short = "Fonksiyonlar ve parçalama";
 curriculum[6].short = "String ve log analizi";
 curriculum[7].short = "Dosyalar ve hata yönetimi";
+curriculum[8].short = "Modüler kod, kütüphaneler, Git";
+curriculum[9].short = "Web ve Colab erişimi";
+curriculum[10].short = "Algoritma analizi";
+curriculum[11].short = "Güvenli programlama";
+curriculum[12].short = "Test ve debugging";
 
