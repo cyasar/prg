@@ -5,6 +5,7 @@ const s = (title, type, content, notes) => ({ title, type, ...content, notes });
 const cards = (title, items, lead, notes) => s(title, "cards", { items, lead }, notes);
 const code = (title, language, source, prompt, notes) => s(title, "code", { language, code: source, prompt }, notes);
 const run = (title, key, lead, prompt, notes) => s(title, "python", { example: py[key], lead, prompt }, notes);
+const exercise = (title, question, solution, notes) => s(title, "exercise", { question, solution }, notes);
 const think = (title, question, solution, notes) => s(title, "think", { question, solution }, notes);
 const ai = (title, prompt, task, notes) => s(title, "ai", { aiPrompt: prompt, task }, notes);
 const table = (title, headers, rows, prompt, notes) => s(title, "table", { headers, rows, prompt }, notes);
@@ -734,6 +735,66 @@ def modem_cihazlarini_tara(ag_araligi="192.168.1.0/24"):
 # modem_cihazlarini_tara("192.168.1.0/24")`,
     "Kendi modeminin IP aralığına göre (192.168.1.0/24 veya 192.168.0.0/24) yerel bilgisayarında çalıştırıp bağlı cihaz sayısını gör.",
     "ARP protokolünün Layer 2'de 'Bu IP kimde?' diye sorduğunu ve yalnızca yerel ağda (kendi modeminizde) çalıştığını anlatın.",
+  ),
+  exercise(
+    "Soru & Çözüm 1: Bilgisayarımda Zararlı Olabilecek Dosyaları Tarama (hashlib + pathlib)",
+    "Soru: İndirilenler klasöründeki dosyaların hem riskli uzantılarını (.exe, .bat, .vbs, .ps1) hem de bilinen zararlı SHA-256 hash imzalarını kontrol eden basit bir Python tarayıcısı yazınız.",
+    String.raw`import hashlib
+from pathlib import Path
+
+RISKLI_UZANTILAR = {".exe", ".bat", ".vbs", ".ps1"}
+ZARARLI_IMZALAR = {
+    # Örnek sentetik zararlı hash imzası (gerçek antivirüslerde milyonlarca bulunur)
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": "BosDosya.Test",
+}
+
+def dosya_sha256(yol):
+    return hashlib.sha256(yol.read_bytes()).hexdigest()
+
+def klasor_tara(klasor_yolu):
+    for dosya in Path(klasor_yolu).iterdir():
+        if not dosya.is_file():
+            continue
+        if dosya.suffix.lower() in RISKLI_UZANTILAR:
+            print(f"[RİSKLİ UZANTI] {dosya.name}")
+        ozet = dosya_sha256(dosya)
+        if ozet in ZARARLI_IMZALAR:
+            print(f"[ZARARLI İMZA!] {dosya.name} -> {ZARARLI_IMZALAR[ozet]}")
+
+# Örnek kullanım: klasor_tara(Path.home() / "Downloads")`,
+    "Antivirüslerin iki temel tekniğini (uzantı/sezgisel kural + SHA-256 imza eşleştirme) tek bir örnekte gösterin.",
+  ),
+  exercise(
+    "Soru & Çözüm 2: Çalışan Şüpheli Süreçleri Kontrol Etme (psutil)",
+    "Soru: Bilgisayarda o anda arka planda çalışan tüm programları (süreçleri) listeleyip, adı şüpheli listede geçenleri uyaran Python kodunu yazınız. (pip install psutil)",
+    String.raw`# Kurulum: pip install psutil  (Google Colab'da hazır kuruludur)
+import psutil
+
+SUPHELI_ADLAR = {"nc.exe", "netcat", "keylogger", "mimikatz"}
+
+for surec in psutil.process_iter(["pid", "name"]):
+    ad = (surec.info["name"] or "").lower()
+    if ad in SUPHELI_ADLAR:
+        print(f"[UYARI] Şüpheli süreç çalışıyor! PID={surec.info['pid']} Ad={ad}")
+    # İlk 5 süreci örnek olarak görmek için:
+    # print(surec.info["pid"], ad)`,
+    "psutil kütüphanesinin hem yerel Windows/Linux makinelerde hem Colab'da çalışan süreçleri, CPU ve ağ bağlantılarını görebildiğini anlatın.",
+  ),
+  exercise(
+    "Soru & Çözüm 3: Şifreli Not Defteri (cryptography.fernet)",
+    "Soru: Kullanıcıdan aldığı gizli bir metni Fernet ile şifreleyip dosyaya kaydeden, ardından anahtarla tekrar okuyup çözen kodu yazınız.",
+    String.raw`from cryptography.fernet import Fernet
+from pathlib import Path
+
+anahtar = Fernet.generate_key()
+kasa = Fernet(anahtar)
+
+sifreli = kasa.encrypt("Gizli API Anahtarım: 12345".encode("utf-8"))
+Path("gizli_not.bin").write_bytes(sifreli)
+
+okunan = Path("gizli_not.bin").read_bytes()
+print("Çözülen not:", kasa.decrypt(okunan).decode("utf-8"))`,
+    "Dosyanın düz metin değil şifreli baytlar olarak kaydedildiğine dikkat çekin.",
   ),
   ai(
     "🤖 YZ ile Çalış: Güvensiz Kodu Denetle",

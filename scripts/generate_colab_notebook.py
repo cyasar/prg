@@ -54,6 +54,10 @@ COLAB_EXTRAS = {
             "scapy Uygulaması: Modemime Hangi Cihazlar Bağlı? (ARP Tarama)",
             "# Not: Bu kod kendi ev/lab modeminizdeki cihazları görmek için YEREL bilgisayarda\n# çalıştırılır (Colab bulut ağında olduğu için kendi ev modeminize erişemez).\nfrom scapy.all import ARP, Ether, srp\n\ndef modem_cihazlarini_tara(ag_araligi='192.168.1.0/24'):\n    istek = Ether(dst='ff:ff:ff:ff:ff:ff') / ARP(pdst=ag_araligi)\n    yanitlar, _ = srp(istek, timeout=2, verbose=False)\n    print(f\"{'IP Adresi':<16} {'MAC Adresi'}\")\n    print('-' * 36)\n    for _, gelen in yanitlar:\n        print(f'{gelen.psrc:<16} {gelen.hwsrc}')\n\n# Yalnızca kendi ağınızda çalıştırmak için yorumu kaldırın:\n# modem_cihazlarini_tara('192.168.1.0/24')\nprint('ARP modem tarama fonksiyonu tanımlandı.')\n",
         ),
+        (
+            "Bilgisayarımda Zararlı Olabilecek Dosya ve Süreçleri Tarama (hashlib + psutil)",
+            "import hashlib\nimport psutil\nfrom pathlib import Path\n\nRISKLI_UZANTILAR = {'.exe', '.bat', '.vbs', '.ps1'}\n\n# Örnek klasör tarama\nklasor = Path('tarama_test')\nklasor.mkdir(exist_ok=True)\n(klasor / 'normal.txt').write_text('merhaba', encoding='utf-8')\n(klasor / 'supheli.bat').write_text('echo test', encoding='utf-8')\n\nfor dosya in klasor.iterdir():\n    ozet = hashlib.sha256(dosya.read_bytes()).hexdigest()[:16]\n    uyari = 'RİSKLİ UZANTI!' if dosya.suffix.lower() in RISKLI_UZANTILAR else 'temiz'\n    print(f'{dosya.name:<14} | sha256={ozet}... | {uyari}')\n\nprint('\\nÇalışan ilk 5 süreç (psutil):')\nfor surec in list(psutil.process_iter(['pid', 'name']))[:5]:\n    print(' ', surec.info)\n",
+        ),
     ],
 }
 
