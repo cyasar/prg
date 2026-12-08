@@ -42,6 +42,14 @@ COLAB_EXTRAS = {
             "Yerel Bilgisayarda Donanım Erişimi: Kamera (cv2), ESP32/USB (pyserial) ve Bluetooth (bleak)",
             "# NOT: Fiziksel USB, ESP32, Bluetooth ve yerel webcam erişimi kendi bilgisayarınızda\n# (VS Code / terminal) çalıştırılır. Colab bulutta olduğu için fiziksel USB portunuzu görmez.\n\n# 1) USB / ESP32 Port Tarama (pip install pyserial):\n# import serial.tools.list_ports\n# for p in serial.tools.list_ports.comports():\n#     print(p.device, p.description, p.hwid)\n\n# 2) Bluetooth BLE Tarama (pip install bleak):\n# import asyncio; from bleak import BleakScanner\n# cihazlar = asyncio.run(BleakScanner.discover(timeout=5.0))\n\n# 3) Yerel Webcam (pip install opencv-python):\n# import cv2; cap = cv2.VideoCapture(0)\nprint('Yerel donanım erişim şablonları (pyserial, bleak, cv2) hazır.')\n",
         ),
+        (
+            "Görüntü İşleme: Pillow (PIL) ve OpenCV (cv2) ile Gri Tonlama & Bulanıklaştırma",
+            "import cv2\nfrom PIL import Image, ImageDraw\nimport matplotlib.pyplot as plt\n\nimg = Image.new('RGB', (300, 150), color=(30, 41, 59))\ncizim = ImageDraw.Draw(img)\ncizim.rectangle([20, 20, 280, 130], outline=(56, 189, 248), width=3)\ncizim.text((65, 65), 'BGT-1009 Goruntu', fill=(248, 250, 252))\nimg.save('ornek_kart.png')\n\nkare = cv2.imread('ornek_kart.png')\ngri = cv2.cvtColor(kare, cv2.COLOR_BGR2GRAY)\nbulanik = cv2.GaussianBlur(kare, (15, 15), 0)\n\nfig, ax = plt.subplots(1, 3, figsize=(10, 3))\nax[0].imshow(cv2.cvtColor(kare, cv2.COLOR_BGR2RGB)); ax[0].set_title('Orijinal')\nax[1].imshow(gri, cmap='gray'); ax[1].set_title('Gri Tonlama')\nax[2].imshow(cv2.cvtColor(bulanik, cv2.COLOR_BGR2RGB)); ax[2].set_title('Bulanık (Maskeli)')\nfor a in ax: a.axis('off')\nplt.show()\n",
+        ),
+        (
+            "OpenCV (cv2) Temel İşlemler: Boyutlandırma, Kırpma, Kenar Bulma ve Kutu/Yazı Çizme",
+            "import cv2\nimport matplotlib.pyplot as plt\n\nresim = cv2.imread('ornek_kart.png')\nprint('Boyut (Y, G, Kanal):', resim.shape)\n\nkucuk = cv2.resize(resim, (200, 100))\ngri = cv2.cvtColor(resim, cv2.COLOR_BGR2GRAY)\nkenarlar = cv2.Canny(gri, 50, 150)\n\nisaretli = resim.copy()\ncv2.rectangle(isaretli, (15, 15), (285, 135), (0, 255, 0), 2)\ncv2.putText(isaretli, 'ONAYLI', (25, 45), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)\ncv2.imwrite('isaretli_kart.png', isaretli)\n\nfig, ax = plt.subplots(1, 2, figsize=(8, 3))\nax[0].imshow(kenarlar, cmap='gray'); ax[0].set_title('Canny Kenar Bulma')\nax[1].imshow(cv2.cvtColor(isaretli, cv2.COLOR_BGR2RGB)); ax[1].set_title('Kutu & Metin')\nfor a in ax: a.axis('off')\nplt.show()\n",
+        ),
     ],
     11: [
         (

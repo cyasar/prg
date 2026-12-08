@@ -548,6 +548,84 @@ else:
     "Yerel bilgisayarında 'pip install opencv-python' sonrası çalıştırıp kamera görüntüsünü 'q' ile kapat.",
     "kamera.release() ve cv2.destroyAllWindows() çağrılarının kamera kilidini serbest bıraktığını vurgulayın.",
   ),
+  table(
+    "Python'da En Çok Kullanılan Görüntü İşleme Kütüphaneleri",
+    ["Kütüphane", "Kurulum", "Güçlü Yönü", "Güvenlik / Uygulama Örneği"],
+    [
+      ["Pillow (PIL)", "pip install pillow", "En basit açma, boyutlandırma, kırpma, döndürme, metin yazma", "Fotoğraftan EXIF (konum/cihaz) meta verisini silme"],
+      ["OpenCV (cv2)", "pip install opencv-python", "Gerçek zamanlı kamera, gri tonlama, kenar bulma, yüz/nesne tespiti", "Kamera görüntüsünde plaka veya yüz bulanıklaştırma (KVKK)"],
+      ["scikit-image", "pip install scikit-image", "Bilimsel filtreler, bölütlenme (segmentation), morfoloji", "Adli bilişim / tıbbi görüntü analizi"],
+      ["Matplotlib / NumPy", "pip install matplotlib numpy", "Görüntü = piksel matrisi (R, G, B); matris olarak okuma ve çizdirme", "Piksel değerlerini inceleme ve steganografi temelleri"],
+    ],
+    "Görüntünün aslında sayılardan (piksel matrisi: yükseklik x genişlik x 3 renk) oluştuğunu unutma!",
+    "Bir görüntünün NumPy dizisi olarak (H, W, 3) boyutunda olduğunu söyleyerek Hafta 5 matris ve Hafta 9 NumPy konularına bağlayın.",
+  ),
+  code(
+    "Görüntü İşleme: Pillow (PIL) ve OpenCV (cv2) ile Temel İşlemler (Colab Hazır)",
+    "Python",
+    String.raw`# Google Colab'da Pillow ve OpenCV hazır kuruludur
+import numpy as np
+import cv2
+from PIL import Image, ImageDraw
+import matplotlib.pyplot as plt
+
+# 1) Pillow ile sıfırdan basit bir görüntü oluştur ve üzerine şekil/yazı çiz
+img = Image.new("RGB", (300, 150), color=(30, 41, 59))
+cizim = ImageDraw.Draw(img)
+cizim.rectangle([20, 20, 280, 130], outline=(56, 189, 248), width=3)
+cizim.text((65, 65), "BGT-1009 Goruntu", fill=(248, 250, 252))
+img.save("ornek_kart.png")
+
+# 2) OpenCV (cv2) ile görüntüyü oku, gri tonlamaya çevir ve bulanıklaştır (sansür/KVKK)
+kare = cv2.imread("ornek_kart.png")
+gri = cv2.cvtColor(kare, cv2.COLOR_BGR2GRAY)
+bulanik = cv2.GaussianBlur(kare, (15, 15), 0)
+
+# 3) Matplotlib ile yan yana göster
+fig, ax = plt.subplots(1, 3, figsize=(10, 3))
+ax[0].imshow(cv2.cvtColor(kare, cv2.COLOR_BGR2RGB)); ax[0].set_title("Orijinal")
+ax[1].imshow(gri, cmap="gray"); ax[1].set_title("Gri Tonlama")
+ax[2].imshow(cv2.cvtColor(bulanik, cv2.COLOR_BGR2RGB)); ax[2].set_title("Bulanık (Maskeli)")
+for a in ax: a.axis("off")
+plt.show()`,
+    "Colab defterinde bu hücreyi çalıştır; ardından GaussianBlur çekirdek boyutunu (15, 15) yerine (35, 35) yapıp farkı gör.",
+    "OpenCV'nin renkleri BGR, Pillow ve Matplotlib'in ise RGB sıralamasıyla okuduğuna dikkat çekin.",
+  ),
+  code(
+    "OpenCV (cv2) ile Basit İşlemler: Boyutlandırma, Kenar Bulma, Kutu ve Yazı Çizme",
+    "Python",
+    String.raw`# OpenCV temel adımları: Oku -> İşle -> Kaydet / Göster
+import cv2
+import matplotlib.pyplot as plt
+
+# 1) Görüntüyü oku (Not: OpenCV renkleri BGR sırasıyla okur!)
+resim = cv2.imread("ornek_kart.png")
+print("Boyut (Yükseklik, Genişlik, Kanal):", resim.shape)
+
+# 2) Yeniden boyutlandırma ve kırpma
+kucuk = cv2.resize(resim, (200, 100))
+kirpilmis = resim[20:130, 20:280]     # NumPy dilimleme: [y1:y2, x1:x2]
+
+# 3) Gri tonlama ve Kenar Algılama (Canny)
+gri = cv2.cvtColor(resim, cv2.COLOR_BGR2GRAY)
+kenarlar = cv2.Canny(gri, 50, 150)
+
+# 4) Görüntü üzerine dikdörtgen ve metin ekleme
+isaretli = resim.copy()
+cv2.rectangle(isaretli, (15, 15), (285, 135), (0, 255, 0), 2)
+cv2.putText(isaretli, "ONAYLI", (25, 45), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+
+# 5) Kaydetme (Yerelde ayrıca cv2.imshow("Baslik", isaretli) kullanılır)
+cv2.imwrite("isaretli_kart.png", isaretli)
+
+fig, ax = plt.subplots(1, 2, figsize=(8, 3))
+ax[0].imshow(kenarlar, cmap="gray"); ax[0].set_title("Canny Kenar Bulma")
+ax[1].imshow(cv2.cvtColor(isaretli, cv2.COLOR_BGR2RGB)); ax[1].set_title("Kutu & Metin")
+for a in ax: a.axis("off")
+plt.show()`,
+    "Canny(gri, 50, 150) eşik değerlerini (100, 200) olarak değiştirip kenar detayının nasıl değiştiğini Colab'da gözlemle.",
+    "OpenCV'de cv2.imshow() yerel bilgisayarda pencere açar; Google Colab'da ise plt.imshow(cv2.cvtColor(..., cv2.COLOR_BGR2RGB)) kullanılır.",
+  ),
   code(
     "Donanım 2: USB / Seri Port ile ESP32 ve Sensörlere Bağlanma (pyserial)",
     "Python",
@@ -675,6 +753,22 @@ for port in serial.tools.list_ports.comports():
       explanation: "pyserial kütüphanesi COM / ttyUSB seri portlarını listelemeyi, veri okumayı ve yazmayı sağlar.",
     },
     "Donanım kütüphanesi sorusu.",
+  ),
+  s(
+    "Mini Quiz 5: Görüntü İşleme ve Piksel Matrisi",
+    "quiz",
+    {
+      question: "Python'da OpenCV veya Pillow ile açılan renkli bir dijital görüntü bellekte temel olarak nasıl temsil edilir?",
+      options: [
+        "Yükseklik x Genişlik x 3 renk kanalı (RGB/BGR) boyutunda sayısal bir matris olarak",
+        "Yalnızca tek boyutlu bir metin olarak",
+        "Ses dalgası frekansı olarak",
+        "SQL veritabanı tablosu olarak",
+      ],
+      answer: 0,
+      explanation: "Her piksel 0-255 arası değerlerden oluşan 3 renk kanalına (Kırmızı, Yeşil, Mavi) sahip bir 3B NumPy matrisidir.",
+    },
+    "Görüntü işleme temel sorusu.",
   ),
   s(
     "Hafta 10: Kazanım kontrolü",
