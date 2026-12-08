@@ -17,6 +17,14 @@ COLAB_EXTRAS = {
             "import matplotlib.pyplot as plt\n\ngunler = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum']\nsaldirilar = [12, 19, 7, 25, 14]\n\nplt.figure(figsize=(6, 3))\nplt.bar(gunler, saldirilar, color='steelblue')\nplt.title('Günlere Göre Engellenen İstekler')\nplt.ylabel('Adet')\nplt.show()\n\nturler = ['SSH', 'HTTP', 'DNS']\noranlar = [50, 35, 15]\nplt.figure(figsize=(4, 4))\nplt.pie(oranlar, labels=turler, autopct='%1.0f%%')\nplt.title('Saldırı Türü Dağılımı')\nplt.show()\n",
         ),
         (
+            "Matplotlib 3: Fonksiyon Grafiği (y = x² + 3x - 5), Eksen Ayarları ve Etiketleme",
+            "import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(-6, 4, 200)\ny = x**2 + 3*x - 5\n\nplt.figure(figsize=(7, 4))\nplt.plot(x, y, label='y = x² + 3x - 5', color='royalblue', linewidth=2)\nplt.axhline(0, color='black', linewidth=0.8)\nplt.axvline(0, color='black', linewidth=0.8)\nplt.xlim(-6, 4)\nplt.ylim(-10, 20)\n\ntepe_x, tepe_y = -1.5, -7.25\nplt.scatter([tepe_x], [tepe_y], color='crimson', zorder=5)\nplt.annotate('Tepe Noktası (-1.5, -7.25)', xy=(tepe_x, tepe_y), xytext=(-0.2, -2.5),\n             arrowprops=dict(arrowstyle='->', color='crimson'))\nplt.text(-5.5, 16, 'Parabol Grafiği', fontsize=10, color='navy')\n\nplt.title('İkinci Dereceden Fonksiyon Grafiği')\nplt.xlabel('x değerleri')\nplt.ylabel('y = f(x)')\nplt.grid(True)\nplt.legend()\nplt.show()\n",
+        ),
+        (
+            "Matplotlib 4: Trigonometrik Fonksiyonlar (sin(x), cos(x) ve sin(x)/x)",
+            "import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(-2 * np.pi, 2 * np.pi, 400)\nplt.figure(figsize=(8, 4))\nplt.plot(x, np.sin(x), label='sin(x)', color='darkorange')\nplt.plot(x, np.cos(x), label='cos(x)', color='teal', linestyle='--')\nplt.axhline(0, color='black', linewidth=0.7)\nplt.axvline(0, color='black', linewidth=0.7)\nplt.scatter([np.pi / 2], [1], color='red', zorder=5)\nplt.annotate('sin(π/2) = 1', xy=(np.pi / 2, 1), xytext=(2.2, 1.15), arrowprops=dict(arrowstyle='->'))\nplt.title('Trigonometrik Fonksiyonlar: sin(x) ve cos(x)')\nplt.xlabel('Açı (radyan)')\nplt.ylabel('Değer')\nplt.ylim(-1.4, 1.5)\nplt.grid(True)\nplt.legend()\nplt.show()\n\nx2 = np.linspace(-15, 15, 500)\nx2 = x2[x2 != 0]\nplt.figure(figsize=(8, 3.5))\nplt.plot(x2, np.sin(x2) / x2, color='purple', label='sin(x) / x')\nplt.axhline(0, color='black', linewidth=0.7)\nplt.title('Sönümlü Dalga: y = sin(x) / x')\nplt.xlabel('x')\nplt.ylabel('sin(x) / x')\nplt.grid(True)\nplt.legend()\nplt.show()\n",
+        ),
+        (
             "Pandas: Tablo (DataFrame) Oluşturma ve Filtreleme",
             "import pandas as pd\n\nveri = {\n    'kullanici': ['ayse', 'mehmet', 'mehmet', 'zeynep'],\n    'durum': ['OK', 'FAIL', 'FAIL', 'OK'],\n    'boyut_kb': [12, 4, 4, 850],\n}\ntablo = pd.DataFrame(veri)\ndisplay(tablo)\nprint('\\nYalnızca FAIL satırları:')\ndisplay(tablo[tablo['durum'] == 'FAIL'])\nprint('Ortalama boyut (KB):', tablo['boyut_kb'].mean())\n",
         ),
@@ -49,6 +57,14 @@ COLAB_EXTRAS = {
         (
             "scapy ile Ağ Paketleri Oluşturma ve İnceleme",
             "# Colab'da ilk çalıştırmada scapy'yi kurmak için alttaki satırı çalıştırın:\n!pip install -q scapy\n\nfrom scapy.all import IP, TCP, ICMP, DNS, DNSQR\n\npaket = IP(dst='192.168.1.1') / TCP(dport=443, flags='S')\nprint('Özet:', paket.summary())\npaket.show()\n\nping = IP(dst='8.8.8.8') / ICMP()\nprint('Hedef IP:', ping[IP].dst, '| ICMP Tip:', ping[ICMP].type)\n\nornek_trafik = [\n    IP(src='10.0.0.5', dst='10.0.0.1') / TCP(dport=22),\n    IP(src='10.0.0.8', dst='8.8.8.8') / DNS(rd=1, qd=DNSQR(qname='ornek.edu.tr')),\n]\nfor p in ornek_trafik:\n    print('Trafik:', p.summary())\n",
+        ),
+        (
+            "scapy Uygulaması: Modemime Hangi Cihazlar Bağlı? (ARP Tarama)",
+            "# Not: Bu kod kendi ev/lab modeminizdeki cihazları görmek için YEREL bilgisayarda\n# çalıştırılır (Colab bulut ağında olduğu için kendi ev modeminize erişemez).\nfrom scapy.all import ARP, Ether, srp\n\ndef modem_cihazlarini_tara(ag_araligi='192.168.1.0/24'):\n    istek = Ether(dst='ff:ff:ff:ff:ff:ff') / ARP(pdst=ag_araligi)\n    yanitlar, _ = srp(istek, timeout=2, verbose=False)\n    print(f\"{'IP Adresi':<16} {'MAC Adresi'}\")\n    print('-' * 36)\n    for _, gelen in yanitlar:\n        print(f'{gelen.psrc:<16} {gelen.hwsrc}')\n\n# Yalnızca kendi ağınızda çalıştırmak için yorumu kaldırın:\n# modem_cihazlarini_tara('192.168.1.0/24')\nprint('ARP modem tarama fonksiyonu tanımlandı.')\n",
+        ),
+        (
+            "Bilgisayarımda Zararlı Olabilecek Dosya ve Süreçleri Tarama (hashlib + psutil)",
+            "import hashlib\nimport psutil\nfrom pathlib import Path\n\nRISKLI_UZANTILAR = {'.exe', '.bat', '.vbs', '.ps1'}\n\n# Örnek klasör tarama\nklasor = Path('tarama_test')\nklasor.mkdir(exist_ok=True)\n(klasor / 'normal.txt').write_text('merhaba', encoding='utf-8')\n(klasor / 'supheli.bat').write_text('echo test', encoding='utf-8')\n\nfor dosya in klasor.iterdir():\n    ozet = hashlib.sha256(dosya.read_bytes()).hexdigest()[:16]\n    uyari = 'RİSKLİ UZANTI!' if dosya.suffix.lower() in RISKLI_UZANTILAR else 'temiz'\n    print(f'{dosya.name:<14} | sha256={ozet}... | {uyari}')\n\nprint('\\nÇalışan ilk 5 süreç (psutil):')\nfor surec in list(psutil.process_iter(['pid', 'name']))[:5]:\n    print(' ', surec.info)\n",
         ),
         (
             "scapy Uygulaması: Modemime Hangi Cihazlar Bağlı? (ARP Tarama)",

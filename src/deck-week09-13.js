@@ -139,6 +139,122 @@ plt.show()`,
     "Pasta grafiğine 'FTP' kategorisini (%10) ekleyip oranları 100'e tamamlayarak Colab'da dene.",
     "Farklı veri tipleri için doğru grafik seçimi: zaman serisi -> çizgi, kategori karşılaştırma -> sütun, pay dağılımı -> pasta.",
   ),
+  table(
+    "Matplotlib Temel Grafik Fonksiyonları ve Eksen Ayarları",
+    ["Fonksiyon", "Görevi", "Örnek Kullanım"],
+    [
+      ["plt.plot(x, y)", "Çizgi grafiği çizer (renk, kalınlık, etiket)", "plt.plot(x, y, color='blue', label='f(x)')"],
+      ["plt.title() / xlabel() / ylabel()", "Grafik başlığı ve X / Y ekseni isimlendirme", "plt.xlabel('x ekseni'); plt.ylabel('y = f(x)')"],
+      ["plt.xlim() / plt.ylim()", "X ve Y eksenlerinin görünüm sınırlarını ayarlar", "plt.xlim(-6, 4); plt.ylim(-10, 20)"],
+      ["plt.axhline() / plt.axvline()", "Yatay ve düşey referans (0) eksen çizgisi ekler", "plt.axhline(0, color='black', linewidth=0.8)"],
+      ["plt.scatter(x, y)", "Belirli bir noktayı nokta işaretiyle vurgular", "plt.scatter([-1.5], [-7.25], color='red')"],
+      ["plt.text() / plt.annotate()", "Grafikte istenen koordinata metin veya oklu etiket koyar", "plt.annotate('Tepe', xy=(-1.5, -7.25), ...)"],
+      ["plt.grid(True) / plt.legend()", "Izgara çizgilerini ve çizgi açıklama kutusunu açar", "plt.grid(True); plt.legend()"],
+      ["plt.show()", "Hazırlanan grafiği ekranda gösterir", "plt.show()"],
+    ],
+    "Her grafikte en azından title, xlabel, ylabel ve grid kullanmaya özen göster.",
+    "Öğrencilere bu fonksiyonların sırayla katman gibi eklendiğini ve en sonda plt.show() ile ekrana basıldığını gösterin.",
+  ),
+  code(
+    "Matplotlib 3: Fonksiyon Grafiği (y = x² + 3x - 5) ve Noktaya Etiket Koyma",
+    "Python",
+    String.raw`# NumPy ile x aralığı üretip ikinci dereceden fonksiyon çizme
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-6, 4, 200)          # -6 ile 4 arasında 200 eşit nokta
+y = x**2 + 3*x - 5
+
+plt.figure(figsize=(7, 4))
+plt.plot(x, y, label="y = x² + 3x - 5", color="royalblue", linewidth=2)
+
+# Eksen çizgileri (x=0 ve y=0) ve sınır ayarları
+plt.axhline(0, color="black", linewidth=0.8)
+plt.axvline(0, color="black", linewidth=0.8)
+plt.xlim(-6, 4)
+plt.ylim(-10, 20)
+
+# Belirli bir noktayı işaretleme ve oklu etiket koyma (Tepe noktası: -1.5, -7.25)
+tepe_x, tepe_y = -1.5, -7.25
+plt.scatter([tepe_x], [tepe_y], color="crimson", zorder=5)
+plt.annotate(
+    "Tepe Noktası (-1.5, -7.25)",
+    xy=(tepe_x, tepe_y),
+    xytext=(-0.2, -2.5),
+    arrowprops=dict(arrowstyle="->", color="crimson"),
+)
+plt.text(-5.5, 16, "Parabol Grafiği", fontsize=10, color="navy")
+
+plt.title("İkinci Dereceden Fonksiyon Grafiği")
+plt.xlabel("x değerleri")
+plt.ylabel("y = f(x)")
+plt.grid(True)
+plt.legend()
+plt.show()`,
+    "np.linspace aralığını (-10, 7, 300) yap ve y = 0 olduğu kök noktalarından birine plt.annotate ile etiket ekle.",
+    "np.linspace ile çok sayıda nokta üretmenin eğriyi pürüzsüzleştirdiğini vurgulayın.",
+  ),
+  code(
+    "Matplotlib 4: Trigonometrik Fonksiyonlar (sin(x), cos(x) ve sin(x)/x)",
+    "Python",
+    String.raw`import numpy as np
+import matplotlib.pyplot as plt
+
+# 1) sin(x) ve cos(x) grafikleri
+x = np.linspace(-2 * np.pi, 2 * np.pi, 400)
+plt.figure(figsize=(8, 4))
+plt.plot(x, np.sin(x), label="sin(x)", color="darkorange")
+plt.plot(x, np.cos(x), label="cos(x)", color="teal", linestyle="--")
+plt.axhline(0, color="black", linewidth=0.7)
+plt.axvline(0, color="black", linewidth=0.7)
+plt.scatter([np.pi / 2], [1], color="red", zorder=5)
+plt.annotate("sin(π/2) = 1", xy=(np.pi / 2, 1), xytext=(2.2, 1.15),
+             arrowprops=dict(arrowstyle="->"))
+plt.title("Trigonometrik Fonksiyonlar: sin(x) ve cos(x)")
+plt.xlabel("Açı (radyan)")
+plt.ylabel("Değer")
+plt.ylim(-1.4, 1.5)
+plt.grid(True)
+plt.legend()
+plt.show()
+
+# 2) sin(x) / x grafiği (0 noktasındaki tanımsızlığı kaçınmak için küçük adım)
+x2 = np.linspace(-15, 15, 500)
+x2 = x2[x2 != 0]                     # x = 0 noktasını hariç tut
+plt.figure(figsize=(8, 3.5))
+plt.plot(x2, np.sin(x2) / x2, color="purple", label="sin(x) / x")
+plt.axhline(0, color="black", linewidth=0.7)
+plt.title("Sönümlü Dalga: y = sin(x) / x")
+plt.xlabel("x")
+plt.ylabel("sin(x) / x")
+plt.grid(True)
+plt.legend()
+plt.show()`,
+    "x2 aralığını (-30, 30, 800) yaparak sin(x)/x grafiğindeki sönümlenmeyi Colab'da incele.",
+    "x2 = x2[x2 != 0] filtresiyle NumPy'da sıfıra bölme (ZeroDivision) durumundan nasıl kaçınıldığını gösterin.",
+  ),
+  exercise(
+    "Soru & Çözüm 1: Parabol Çizimi ve Tepe Noktası Etiketleme",
+    "Soru: f(x) = x² - 4x + 3 fonksiyonunu [-1, 5] aralığında NumPy ve Matplotlib ile çizdiriniz. Eksenleri isimlendirip (2, -1) tepe noktasını kırmızı nokta ile işaretleyip etiketleyiniz.",
+    String.raw`import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-1, 5, 200)
+y = x**2 - 4*x + 3
+
+plt.plot(x, y, label="f(x) = x² - 4x + 3")
+plt.axhline(0, color="black", linewidth=0.7)
+plt.scatter([2], [-1], color="red", zorder=5)
+plt.annotate("Tepe (2, -1)", xy=(2, -1), xytext=(2.5, 1),
+             arrowprops=dict(arrowstyle="->"))
+plt.title("Parabol Örneği")
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.grid(True)
+plt.legend()
+plt.show()`,
+    "Öğrencilerin tepe noktası ve eksen etiketlerini kendilerinin ayarlamasını sağlayın.",
+  ),
   run(
     "Uygulama 3: Terminalde Basit Sütun Grafiği (Saf Python)",
     "ascii_chart_stats",
