@@ -274,6 +274,7 @@ export function Quiz({ question, options, answer, explanation }) {
   const name = useId();
   const [selected, setSelected] = useState(null);
   const [checked, setChecked] = useState(false);
+  const [showSolution, setShowSolution] = useState(false);
   return (
     <div className="quiz">
       <h3>{question}</h3>
@@ -298,13 +299,22 @@ export function Quiz({ question, options, answer, explanation }) {
           </label>
         ))}
       </fieldset>
-      <button
-        className="button primary"
-        disabled={selected === null}
-        onClick={() => setChecked(true)}
-      >
-        Yanıtımı kontrol et
-      </button>
+      <div className="drag-actions">
+        <button
+          className="button primary"
+          disabled={selected === null}
+          onClick={() => setChecked(true)}
+        >
+          Yanıtımı kontrol et
+        </button>
+        <button
+          type="button"
+          className="button"
+          onClick={() => setShowSolution((s) => !s)}
+        >
+          {showSolution ? "Çözümü gizle" : "Çözümü göster"}
+        </button>
+      </div>
       {checked && (
         <div
           className={`feedback ${selected === answer ? "correct" : ""}`}
@@ -312,6 +322,12 @@ export function Quiz({ question, options, answer, explanation }) {
         >
           <strong>{selected === answer ? "Doğru." : "Tekrar düşün."}</strong>{" "}
           {explanation}
+        </div>
+      )}
+      {showSolution && (
+        <div className="feedback correct" role="status">
+          <strong>Çözüm ({String.fromCharCode(65 + answer)}):</strong>{" "}
+          {options[answer]} — {explanation}
         </div>
       )}
     </div>
@@ -324,6 +340,7 @@ export function DragCode({ prompt, template, answers, distractors = [], explanat
   );
   const [slots, setSlots] = useState(() => answers.map(() => ""));
   const [checked, setChecked] = useState(false);
+  const [showSolution, setShowSolution] = useState(false);
 
   const assignSlot = (idx, value) => {
     setSlots((prev) => prev.map((v, i) => (i === idx ? value : v)));
@@ -404,9 +421,17 @@ export function DragCode({ prompt, template, answers, distractors = [], explanat
           onClick={() => {
             setSlots(answers.map(() => ""));
             setChecked(false);
+            setShowSolution(false);
           }}
         >
           Sıfırla
+        </button>
+        <button
+          type="button"
+          className="button"
+          onClick={() => setShowSolution((s) => !s)}
+        >
+          {showSolution ? "Çözümü gizle" : "Çözümü göster"}
         </button>
       </div>
       {checked && (
@@ -415,6 +440,14 @@ export function DragCode({ prompt, template, answers, distractors = [], explanat
           role="status"
         >
           <strong>{allCorrect ? "Doğru." : "Tekrar düşün."}</strong>{" "}
+          {explanation}
+        </div>
+      )}
+      {showSolution && (
+        <div className="feedback correct" role="status">
+          <strong>Çözüm:</strong>{" "}
+          <code>{answers.map((a, i) => `[${i + 1}] ${a}`).join("  |  ")}</code>
+          <br />
           {explanation}
         </div>
       )}
