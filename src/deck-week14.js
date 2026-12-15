@@ -1,5 +1,6 @@
 import { curriculum as weeks } from "./curriculum.js";
 import { pythonExamples as py } from "./examples.js";
+import { finalExam20Slides } from "./deck-week14-exam.js";
 
 const s = (title, type, content, notes) => ({ title, type, ...content, notes });
 const cards = (title, items, lead, notes) => s(title, "cards", { items, lead }, notes);
@@ -281,6 +282,7 @@ plt.show()`,
     "yetkiler[-1] dizinin son elemanı olan 'admin' değerini verir; bu nedenle ilk if bloğu çalışır.",
     "Dizi negatif indeks ve if/elif/else sorusu.",
   ),
+  ...finalExam20Slides,
   s(
     "Google Colab ile Çalış: Final Tekrar Defteri",
     "links",
