@@ -548,9 +548,9 @@ export function SlideBody({ slide }) {
       {slide.type === "flow" && <Flow items={slide.items} />}
       {slide.type === "decision" && <Decision />}
       {slide.type === "trace" && <Trace />}
-      {slide.type === "quiz" && <Quiz {...slide} />}
-      {slide.type === "drag_code" && <DragCode {...slide} />}
-      {slide.type === "fill_code" && <FillCode {...slide} />}
+      {slide.type === "quiz" && <Quiz key={slide.title} {...slide} />}
+      {slide.type === "drag_code" && <DragCode key={slide.title} {...slide} />}
+      {slide.type === "fill_code" && <FillCode key={slide.title} {...slide} />}
       {slide.lab && <PythonLab lab={slide.lab} compact />}
       {(slide.type === "think" || slide.type === "exercise") && (
         <ThinkBox {...slide} kind={slide.type} />
@@ -590,7 +590,9 @@ export function SlideBody({ slide }) {
           ))}
         </div>
       )}
-      {slide.prompt && (
+      {slide.prompt &&
+        slide.type !== "drag_code" &&
+        slide.type !== "fill_code" && (
         <div className="practice-prompt">
           <span>ŞİMDİ SEN</span>
           <p>{slide.prompt.replace(/^Uygulama: /, "")}</p>
