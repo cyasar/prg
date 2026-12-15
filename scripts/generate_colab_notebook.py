@@ -50,6 +50,14 @@ COLAB_EXTRAS = {
             "OpenCV (cv2) Temel İşlemler: Boyutlandırma, Kırpma, Kenar Bulma ve Kutu/Yazı Çizme",
             "import cv2\nimport matplotlib.pyplot as plt\n\nresim = cv2.imread('ornek_kart.png')\nprint('Boyut (Y, G, Kanal):', resim.shape)\n\nkucuk = cv2.resize(resim, (200, 100))\ngri = cv2.cvtColor(resim, cv2.COLOR_BGR2GRAY)\nkenarlar = cv2.Canny(gri, 50, 150)\n\nisaretli = resim.copy()\ncv2.rectangle(isaretli, (15, 15), (285, 135), (0, 255, 0), 2)\ncv2.putText(isaretli, 'ONAYLI', (25, 45), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)\ncv2.imwrite('isaretli_kart.png', isaretli)\n\nfig, ax = plt.subplots(1, 2, figsize=(8, 3))\nax[0].imshow(kenarlar, cmap='gray'); ax[0].set_title('Canny Kenar Bulma')\nax[1].imshow(cv2.cvtColor(isaretli, cv2.COLOR_BGR2RGB)); ax[1].set_title('Kutu & Metin')\nfor a in ax: a.axis('off')\nplt.show()\n",
         ),
+        (
+            "Görüntü İşleme: Pillow (PIL) ve OpenCV (cv2) ile Gri Tonlama & Bulanıklaştırma",
+            "import cv2\nfrom PIL import Image, ImageDraw\nimport matplotlib.pyplot as plt\n\nimg = Image.new('RGB', (300, 150), color=(30, 41, 59))\ncizim = ImageDraw.Draw(img)\ncizim.rectangle([20, 20, 280, 130], outline=(56, 189, 248), width=3)\ncizim.text((65, 65), 'BGT-1009 Goruntu', fill=(248, 250, 252))\nimg.save('ornek_kart.png')\n\nkare = cv2.imread('ornek_kart.png')\ngri = cv2.cvtColor(kare, cv2.COLOR_BGR2GRAY)\nbulanik = cv2.GaussianBlur(kare, (15, 15), 0)\n\nfig, ax = plt.subplots(1, 3, figsize=(10, 3))\nax[0].imshow(cv2.cvtColor(kare, cv2.COLOR_BGR2RGB)); ax[0].set_title('Orijinal')\nax[1].imshow(gri, cmap='gray'); ax[1].set_title('Gri Tonlama')\nax[2].imshow(cv2.cvtColor(bulanik, cv2.COLOR_BGR2RGB)); ax[2].set_title('Bulanık (Maskeli)')\nfor a in ax: a.axis('off')\nplt.show()\n",
+        ),
+        (
+            "OpenCV (cv2) Temel İşlemler: Boyutlandırma, Kırpma, Kenar Bulma ve Kutu/Yazı Çizme",
+            "import cv2\nimport matplotlib.pyplot as plt\n\nresim = cv2.imread('ornek_kart.png')\nprint('Boyut (Y, G, Kanal):', resim.shape)\n\nkucuk = cv2.resize(resim, (200, 100))\ngri = cv2.cvtColor(resim, cv2.COLOR_BGR2GRAY)\nkenarlar = cv2.Canny(gri, 50, 150)\n\nisaretli = resim.copy()\ncv2.rectangle(isaretli, (15, 15), (285, 135), (0, 255, 0), 2)\ncv2.putText(isaretli, 'ONAYLI', (25, 45), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)\ncv2.imwrite('isaretli_kart.png', isaretli)\n\nfig, ax = plt.subplots(1, 2, figsize=(8, 3))\nax[0].imshow(kenarlar, cmap='gray'); ax[0].set_title('Canny Kenar Bulma')\nax[1].imshow(cv2.cvtColor(isaretli, cv2.COLOR_BGR2RGB)); ax[1].set_title('Kutu & Metin')\nfor a in ax: a.axis('off')\nplt.show()\n",
+        ),
     ],
     11: [
         (
@@ -95,7 +103,8 @@ SPECS = [
     (10, "hafta10_web_ve_colab_erisim.ipynb", "10. Hafta: Web Programlama ve Colab Kamera / Klasör Erişimi"),
     (11, "hafta11_algoritma_analizi.ipynb", "11. Hafta: Algoritma Analizi ve Big-O Grafiği"),
     (12, "hafta12_guvenlik_kutuphaneleri.ipynb", "12. Hafta: Güvenli Programlama, Güvenlik Kütüphaneleri ve Scikit-learn"),
-    (13, "hafta13_test_ve_debugging.ipynb", "13. Hafta: Debugging, Birim Test (unittest) ve Kod İnceleme"),
+    (13, "hafta13_test_ve_debugging.ipynb", "13. Hafta: Debugging, Birim Test (unittest) ve Genel Tekrar"),
+    (14, "hafta14_final_tekrar_sorular.ipynb", "14. Hafta: Final Tekrar, Dosya/Klasör ve Algoritma Soruları"),
 ]
 
 for week_num, filename, title in SPECS:

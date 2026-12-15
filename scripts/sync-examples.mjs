@@ -31,7 +31,8 @@ const weekTitles = {
   week10: "Hafta 10: Web programlama ve Colab erişim köprüsü",
   week11: "Hafta 11: Algoritma analizi",
   week12: "Hafta 12: Güvenli programlama ve güvenlik kütüphaneleri",
-  week13: "Hafta 13: Debugging, test ve kod inceleme",
+  week13: "Hafta 13: Debugging, test ve genel tekrar",
+  week14: "Hafta 14: Final tekrar, sorular ve çözümler",
 };
 for (const week of Object.keys(weekTitles)) {
   const items = Object.values(pythonExamples).filter((e) =>

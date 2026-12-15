@@ -2,6 +2,7 @@ import { example } from "./example-factory.js";
 import { oopExamples } from "./examples-oop.js";
 import { week08Examples } from "./examples-week08.js";
 import { week09To13Examples } from "./examples-week09-13.js";
+import { week14Examples } from "./examples-week14.js";
 export const pythonExamples = {
   hello: example(
     "examples/week01/hello.py",
@@ -597,6 +598,7 @@ export const pythonExamples = {
   ...oopExamples,
   ...week08Examples,
   ...week09To13Examples,
+  ...week14Examples,
 };
 
 export const webExamples = {

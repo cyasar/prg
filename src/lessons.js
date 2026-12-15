@@ -58,6 +58,7 @@ import {
   week12Deck,
   week13Deck,
 } from "./deck-week09-13.js";
+import { week14Deck } from "./deck-week14.js";
 
 export const decks = {
   1: [
@@ -3782,4 +3783,5 @@ print(db.ad, "->", db.port_sayisi(), "açık port")`,
   11: week11Deck,
   12: week12Deck,
   13: week13Deck,
+  14: week14Deck,
 };

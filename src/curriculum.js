@@ -2,15 +2,15 @@ const row = (id, title, theory, lab, outcomes) => ({
   id,
   title,
   short: title,
-  theme: id <= 13 ? "Etkileşimli ders" : "Dönem planı",
-  ready: id <= 13,
+  theme: id <= 14 ? "Etkileşimli ders" : "Dönem planı",
+  ready: id <= 14,
   theory,
   lab,
   outcomes,
   deliverable: "Algoritma, çalışan örnek ve test sonucu.",
   assessment:
     "Çözümünü açıklar, yeni bir girdiyle sınar ve küçük bir değişikliği uygular.",
-  alignment: id <= 13 ? ["A", "B", "D", "E"] : ["A", "B", "C", "D", "E"],
+  alignment: id <= 14 ? ["A", "B", "D", "E"] : ["A", "B", "C", "D", "E"],
 });
 export const curriculum = [
   row(
@@ -163,13 +163,13 @@ export const curriculum = [
   ),
   row(
     14,
-    "Final mini projesi",
-    "Problem analizi, algoritma, Python, web arayüzü, test, GitHub, dokümantasyon ve kontrollü YZ kullanımı.",
-    "Sentetik olayları özetleyen Python programını ve aynı veriyle çalışan statik web görünümünü sun.",
+    "Final Tekrar: Sorular, Çözümler ve Final Sınavı Hazırlık",
+    "Tüm dönem genel tekrarı: döngüler, koşullu yapılar, diziler, fonksiyonlar, dosya/klasör açma-kapama-yazma, kütüphaneler, sürükle-bırak ve kod tamamlama testleri.",
+    "Algoritma, dosya/klasör ve kütüphane sorularını çöz; final deneme testini tamamla.",
     [
-      "Problemi algoritma ve çalışan programa dönüştürür.",
-      "Web arayüzü, testler ve çalıştırma açıklaması hazırlar.",
-      "YZ katkısını belirtip yeni bir girdide çözümünü savunur.",
+      "Döngü, koşul, dizi, fonksiyon ve sınıf yapılarını tek bir problemde birleştirir.",
+      "Dosya ve klasör açma, yazma, okuma, kapama işlemlerini hatasız uygular.",
+      "Algoritma ve kütüphane sorularında eksik kodu tamamlar ve çıktıyı tahmin eder.",
     ],
   ),
 ];
@@ -185,5 +185,6 @@ curriculum[8].short = "Modüler kod, kütüphaneler, Git";
 curriculum[9].short = "Web ve Colab erişimi";
 curriculum[10].short = "Algoritma analizi";
 curriculum[11].short = "Güvenli programlama";
-curriculum[12].short = "Test ve debugging";
+curriculum[12].short = "Test, debugging ve tekrar";
+curriculum[13].short = "Final tekrar ve sınav hazırlık";
 

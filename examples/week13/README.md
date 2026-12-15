@@ -1,4 +1,4 @@
-# Hafta 13: Debugging, test ve kod inceleme
+# Hafta 13: Debugging, test ve genel tekrar
 
 Python 3 dışında paket gerekmez. Önce kodu oku ve çıktıyı tahmin et.
 

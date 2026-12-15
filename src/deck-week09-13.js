@@ -1325,6 +1325,57 @@ export const week13Deck = [
     "Tip kontrolü sınır sorusu.",
   ),
   s(
+    "Sürükle-Bırak: Döngü + Koşul + Dizi Filtreleme Tekrarı",
+    "drag_code",
+    {
+      prompt: "Verilen 'portlar' dizisindeki yalnızca 1024'ten küçük sistem portlarını 'sistem_portlari' listesine ekleyen kodu tamamlayınız:",
+      template: `portlar = [22, 80, 3306, 443, 8080]
+sistem_portlari = []
+[[1]] p [[2]] portlar:
+    [[3]] p < 1024:
+        sistem_portlari.[[4]](p)`,
+      answers: ["for", "in", "if", "append"],
+      distractors: ["while", "elif", "remove"],
+      explanation: "for ... in döngüsü dizi elemanlarını gezer, if koşulu 1024'ten küçükleri seçer ve append() yeni listeye ekler.",
+    },
+    "Döngü, koşul ve dizi tekrar sorusu.",
+  ),
+  s(
+    "Kod Doldurma: 2D Dizi (Matris) Toplama ve Koşul",
+    "fill_code",
+    {
+      prompt: "İki boyutlu bir güvenlik puan matrisindeki 50'den büyük değerleri toplayan koddaki boşlukları doldurunuz:",
+      template: `matris = [[20, 65], [80, 30]]
+toplam = 0
+[[1]] satir in matris:
+    for deger in satir:
+        if deger > 50:
+            toplam [[2]] deger
+print([[3]])`,
+      answers: ["for", "+=", "toplam"],
+      explanation: "İç içe for döngüleri 2D matrisin satır ve sütunlarını gezer; koşulu sağlayanlar += ile toplam değişkenine eklenir.",
+    },
+    "2D dizi ve iç içe döngü tamamlama sorusu.",
+  ),
+  exercise(
+    "Tekrar Soru & Çözüm: Döngü, Koşul ve Diziyle Başarısız Giriş Sayacı",
+    "Soru: ['OK', 'FAIL', 'FAIL', 'OK', 'FAIL'] dizisinde arka arkaya 2 veya daha fazla 'FAIL' gelip gelmediğini döngü ve koşul kullanarak tespit eden Python kodunu yazınız.",
+    String.raw`durumlar = ["OK", "FAIL", "FAIL", "OK", "FAIL"]
+ardisik = 0
+alarm = False
+
+for d in durumlar:
+    if d == "FAIL":
+        ardisik += 1
+        if ardisik >= 2:
+            alarm = True
+    else:
+        ardisik = 0
+
+print("Ardışık hata alarmı:", alarm)`,
+    "Sayaç sıfırlama (else: ardisik = 0) mantığını özellikle vurgulayın.",
+  ),
+  s(
     "Hafta 13: Kazanım kontrolü",
     "outcomes",
     {

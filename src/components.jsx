@@ -318,6 +318,187 @@ export function Quiz({ question, options, answer, explanation }) {
   );
 }
 
+export function DragCode({ prompt, template, answers, distractors = [], explanation }) {
+  const tokens = [...answers, ...distractors].sort((a, b) =>
+    a.localeCompare(b, "tr"),
+  );
+  const [slots, setSlots] = useState(() => answers.map(() => ""));
+  const [checked, setChecked] = useState(false);
+
+  const assignSlot = (idx, value) => {
+    setSlots((prev) => prev.map((v, i) => (i === idx ? value : v)));
+    setChecked(false);
+  };
+
+  const handleTokenClick = (token) => {
+    const emptyIdx = slots.findIndex((s) => s === "");
+    if (emptyIdx !== -1) assignSlot(emptyIdx, token);
+  };
+
+  const parts = template.split(/(\[\[\d+\]\])/g);
+  const allFilled = slots.every((s) => s !== "");
+  const allCorrect = slots.every((s, i) => s === answers[i]);
+
+  return (
+    <div className="quiz drag-code">
+      <h3>{prompt}</h3>
+      <pre className="code-fill-box">
+        <code>
+          {parts.map((part, idx) => {
+            const m = part.match(/^\[\[(\d+)\]\]$/);
+            if (!m) return part;
+            const slotIdx = Number(m[1]) - 1;
+            const val = slots[slotIdx] || "";
+            const stateClass = checked
+              ? val === answers[slotIdx]
+                ? "slot-ok"
+                : "slot-err"
+              : val
+                ? "slot-filled"
+                : "";
+            return (
+              <button
+                key={idx}
+                type="button"
+                className={`drop-slot ${stateClass}`}
+                title={val ? "Temizlemek için tıkla" : `${slotIdx + 1}. boşluk`}
+                onClick={() => val && assignSlot(slotIdx, "")}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const dropped = e.dataTransfer.getData("text/plain");
+                  if (dropped) assignSlot(slotIdx, dropped);
+                }}
+              >
+                {val || `[ ${slotIdx + 1} ]`}
+              </button>
+            );
+          })}
+        </code>
+      </pre>
+      <div className="token-bank" aria-label="Sürükle bırak seçenekleri">
+        {tokens.map((tok, i) => (
+          <button
+            key={`${tok}-${i}`}
+            type="button"
+            className="drag-token"
+            draggable
+            onDragStart={(e) => e.dataTransfer.setData("text/plain", tok)}
+            onClick={() => handleTokenClick(tok)}
+          >
+            {tok}
+          </button>
+        ))}
+      </div>
+      <div className="drag-actions">
+        <button
+          className="button primary"
+          disabled={!allFilled}
+          onClick={() => setChecked(true)}
+        >
+          Yanıtımı kontrol et
+        </button>
+        <button
+          type="button"
+          className="button"
+          onClick={() => {
+            setSlots(answers.map(() => ""));
+            setChecked(false);
+          }}
+        >
+          Sıfırla
+        </button>
+      </div>
+      {checked && (
+        <div
+          className={`feedback ${allCorrect ? "correct" : ""}`}
+          role="status"
+        >
+          <strong>{allCorrect ? "Doğru." : "Tekrar düşün."}</strong>{" "}
+          {explanation}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function FillCode({ prompt, template, answers, explanation }) {
+  const [inputs, setInputs] = useState(() => answers.map(() => ""));
+  const [checked, setChecked] = useState(false);
+  const [showSolution, setShowSolution] = useState(false);
+
+  const parts = template.split(/(\[\[\d+\]\])/g);
+  const allFilled = inputs.every((v) => v.trim() !== "");
+  const allCorrect = inputs.every((v, i) => v.trim() === answers[i]);
+
+  return (
+    <div className="quiz fill-code">
+      <h3>{prompt}</h3>
+      <pre className="code-fill-box">
+        <code>
+          {parts.map((part, idx) => {
+            const m = part.match(/^\[\[(\d+)\]\]$/);
+            if (!m) return part;
+            const slotIdx = Number(m[1]) - 1;
+            const val = inputs[slotIdx] || "";
+            const stateClass = checked
+              ? val.trim() === answers[slotIdx]
+                ? "slot-ok"
+                : "slot-err"
+              : "";
+            return (
+              <input
+                key={idx}
+                type="text"
+                className={`code-input ${stateClass}`}
+                style={{ width: `${Math.max(answers[slotIdx].length + 3, 8)}ch` }}
+                value={val}
+                aria-label={`${slotIdx + 1}. boşluk`}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setInputs((prev) => prev.map((v, i) => (i === slotIdx ? next : v)));
+                  setChecked(false);
+                }}
+              />
+            );
+          })}
+        </code>
+      </pre>
+      <div className="drag-actions">
+        <button
+          className="button primary"
+          disabled={!allFilled}
+          onClick={() => setChecked(true)}
+        >
+          Yanıtımı kontrol et
+        </button>
+        <button
+          type="button"
+          className="button"
+          onClick={() => setShowSolution((s) => !s)}
+        >
+          {showSolution ? "Çözümü gizle" : "Çözümü göster"}
+        </button>
+      </div>
+      {checked && (
+        <div
+          className={`feedback ${allCorrect ? "correct" : ""}`}
+          role="status"
+        >
+          <strong>{allCorrect ? "Doğru." : "Tekrar düşün."}</strong>{" "}
+          {explanation}
+        </div>
+      )}
+      {showSolution && (
+        <div className="feedback correct" role="status">
+          <strong>Çözüm:</strong>{" "}
+          <code>{answers.join(" , ")}</code> — {explanation}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function SlideBody({ slide }) {
   return (
     <>
@@ -368,6 +549,8 @@ export function SlideBody({ slide }) {
       {slide.type === "decision" && <Decision />}
       {slide.type === "trace" && <Trace />}
       {slide.type === "quiz" && <Quiz {...slide} />}
+      {slide.type === "drag_code" && <DragCode {...slide} />}
+      {slide.type === "fill_code" && <FillCode {...slide} />}
       {slide.lab && <PythonLab lab={slide.lab} compact />}
       {(slide.type === "think" || slide.type === "exercise") && (
         <ThinkBox {...slide} kind={slide.type} />
